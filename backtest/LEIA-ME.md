@@ -9,7 +9,7 @@ Python: `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` (rodar de dentro d
 | `python run.py` | Roda todas as carteiras e grava `output/resultados.xlsx`, CSVs e o site `output/site/index.html` |
 | `python robustez.py` | Robustez (custos, janela, peso máximo, covariância, sem RJ, 1/N), subperíodos 2021–23 × 2024–26, pós-corte do modelo, descritivas e figuras → `output/robustez.xlsx`, `output/figuras/` |
 | `python placebo.py` | 1.000 seleções aleatórias + Markowitz do mesmo tamanho da IA (a escolha da IA é melhor que o acaso?) → `output/placebo.xlsx` |
-| `python ../artigo/gerar_artigo.py` | Gera o rascunho do artigo (ABNT/IMRaD) em `Ias/artigo/` lendo todos os números dos resultados (rodar depois dos três acima) |
+| `python ../artigo/gerar_artigo.py` | Gera o artigo (ABNT/IMRaD) em `Ias/artigo/` e o mesmo texto no `README.md` do GitHub, lendo todos os números dos resultados (rodar depois dos três acima) |
 | `python ai/fixar_mapas.py` | Reconstrói e confere o mapa código anônimo → ticker de cada data a partir dos prompts enviados → `ai/mapas_anonimos.json` (usado pelo backtest e pelo jogo do site) |
 | `python ai/make_prompt.py --modo livre\|markowitz [--reveal]` | Gera os prompts de cada data em `ai/prompts/` |
 | `python checar_dados.py` | Lista saltos de preço suspeitos em `output/saltos_suspeitos.csv` |

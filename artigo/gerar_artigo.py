@@ -9,6 +9,7 @@ Quando novas IAs forem coletadas, basta rodar run.py, robustez.py e este script 
 Uso (de dentro de Ias/): python artigo/gerar_artigo.py
 """
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -158,7 +159,8 @@ class Artigo:
         r.font.size = Pt(10)
 
     def par(self, texto, recuo=True, alinhar=WD_ALIGN_PARAGRAPH.JUSTIFY, tam=12, negrito=False, italico=False,
-            espaco=1.5, antes=0, depois=0, recuo_esq=0):
+            espaco=1.5, antes=0, depois=0, recuo_esq=0, cru=False):
+        """cru=True: o texto não tem marcação (* é um asterisco de verdade, não itálico)."""
         p = self.doc.add_paragraph()
         p.alignment = alinhar
         f = p.paragraph_format
@@ -166,7 +168,11 @@ class Artigo:
         f.left_indent = Cm(recuo_esq)
         f.line_spacing = espaco
         f.space_before, f.space_after = Pt(antes), Pt(depois)
-        self._runs(p, texto, tam, negrito, italico)
+        if cru:
+            r = p.add_run(texto)
+            r.font.size, r.bold, r.italic = Pt(tam), negrito, italico
+        else:
+            self._runs(p, texto, tam, negrito, italico)
         return p
 
     @staticmethod
@@ -273,6 +279,102 @@ class Artigo:
 
     def salvar(self, caminho):
         self.doc.save(caminho)
+
+
+class ArtigoMD:
+    """Mesmo texto, tabelas e figuras em Markdown (README do GitHub), seguindo a estrutura ABNT:
+    seções numeradas, "Tabela n –" e "Figura n –" acima, "Fonte:" abaixo, referências NBR 6023."""
+
+    def __init__(self, raiz):
+        self.raiz = Path(raiz)                  # pasta do README: caminhos de figuras ficam relativos a ela
+        self.linhas = []
+        self.n_tab = self.n_fig = 0
+        self._lista = False
+
+    @staticmethod
+    def _esc(t):
+        return t.replace("|", "\\|")
+
+    def _add(self, s):
+        if self.linhas and self.linhas[-1] == "```":
+            self.linhas.append("")
+        if self._lista and not s.startswith("- "):
+            self.linhas.append("")
+        self._lista = s.startswith("- ")
+        self.linhas.append(s)
+        if not self._lista:
+            self.linhas.append("")
+
+    def par(self, texto, recuo=True, alinhar=WD_ALIGN_PARAGRAPH.JUSTIFY, tam=12, negrito=False, italico=False,
+            espaco=1.5, antes=0, depois=0, recuo_esq=0, cru=False):
+        if cru == "codigo":
+            if self.linhas and self.linhas[-1] == "```":
+                self.linhas.pop()                       # junta linhas seguidas no mesmo bloco de código
+                self.linhas.append(texto)
+                self.linhas.append("```")
+            else:
+                self.linhas += ["```text", texto, "```"]
+            return
+        if self.linhas and self.linhas[-1] == "```":
+            self.linhas.append("")
+        t = texto.replace("*", "\\*") if cru else texto
+        if negrito:
+            t = f"**{t}**"
+        if italico:
+            t = f"*{t}*"
+        if alinhar in (WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT):
+            lado = "center" if alinhar == WD_ALIGN_PARAGRAPH.CENTER else "right"
+            h = texto
+            if italico:
+                h = f"<i>{h}</i>"
+            if negrito:
+                h = f"<b>{h}</b>"
+            t = f"<p align=\"{lado}\">{h}</p>"
+        elif recuo_esq:
+            t = "- " + t
+        self._add(t)
+
+    def secao(self, titulo, nivel=1):
+        txt = titulo.upper() if nivel <= 2 else titulo
+        self._add(("## " if nivel == 1 else "### ") + txt)
+
+    def equacao(self, texto, n):
+        self._add(f"<p align=\"center\">{texto} &nbsp;&nbsp;&nbsp; ({n})</p>")
+
+    def fonte(self, texto):
+        self._add(f"<sub>Fonte: {texto}</sub>")
+
+    def tabela(self, titulo, df, fonte, larguras=None, nota=None):
+        self.n_tab += 1
+        self._add(f"**Tabela {self.n_tab} – {titulo}**")
+        cab = [self._esc(str(c)) for c in df.columns]
+        numerica = [j > 0 and all(re.fullmatch(r"[-+−–<>\d.,%() a R$mi]*", str(v)) for v in df.iloc[:, j])
+                    for j in range(len(cab))]
+        out = ["| " + " | ".join(cab) + " |", "|" + "|".join("---:" if n else ":---" for n in numerica) + "|"]
+        for _, r in df.iterrows():
+            out.append("| " + " | ".join(self._esc(str(v)) for v in r) + " |")
+        self.linhas += out + [""]
+        if nota:
+            self._add(f"<sub>Nota: {nota}</sub>")
+        self.fonte(fonte)
+        return self.n_tab
+
+    def figura(self, titulo, caminho, fonte, largura=16):
+        self.n_fig += 1
+        self._add(f"**Figura {self.n_fig} – {titulo}**")
+        rel = Path(caminho).resolve().relative_to(self.raiz.resolve()).as_posix()
+        self._add(f"<p align=\"center\"><img src=\"{rel}\" alt=\"Figura {self.n_fig}: {titulo}\" width=\"{int(largura * 50)}\"></p>")
+        self.fonte(fonte)
+        return self.n_fig
+
+    def quebra(self):
+        self._add("---")
+
+    def referencia(self, texto):
+        self._add(texto)
+
+    def texto(self):
+        return "\n".join(self.linhas).rstrip() + "\n"
 
 
 # ---------------------------------------------------------------- texto
@@ -507,7 +609,7 @@ def escrever(D: Dados, A: Artigo):
     A.secao("3.3 Desenho do backtest e validação fora da amostra", 2)
     A.par(f"O capital inicial de R$ {nf(C.CAPITAL_INICIAL, 0)} é aplicado em 4 de janeiro de 2021 e as carteiras são "
           f"rebalanceadas no primeiro pregão de cada trimestre, num total de 24 datas até outubro de 2026, com avaliação até "
-          f"{D.curvas.index[-1]:%d/%m/%Y} ({D.dias} pregões). Em cada data t, a decisão usa apenas preços até t-1 e é "
+          f"{D.curvas.index[-1]:%d/%m/%Y} ({nf(D.dias, 0)} pregões). Em cada data t, a decisão usa apenas preços até t-1 e é "
           f"executada no fechamento de t, de modo que todo o desempenho é medido fora da amostra (walk-forward); testes "
           f"automatizados verificam que nenhuma estratégia recebe preços futuros. A janela de estimação é fixa, com os "
           f"últimos 12 meses de retornos diários; a primeira carteira usa janeiro a dezembro de 2020. Frações de ações são "
@@ -688,7 +790,7 @@ def escrever(D: Dados, A: Artigo):
              (": o sinal é o oposto do esperado, com a IA livre à frente, mas a diferença não é significativa, e H3 não "
               "encontra apoio." if d_h3 > 0 else ", no sentido esperado, mas sem significância; H3 não encontra apoio "
                                                 "estatístico.")))
-    A.par(f"Um limite comum a esses testes é o poder estatístico. Com {D.dias} pregões, cerca de {nf(D.anos, 1)} anos, o "
+    A.par(f"Um limite comum a esses testes é o poder estatístico. Com {nf(D.dias, 0)} pregões, cerca de {nf(D.anos, 1)} anos, o "
           f"erro-padrão aproximado de um Sharpe anual perto de {nf(sh[MK])} é de {nf(se_sharpe)} (LO, 2002); diferenças "
           f"da ordem de 0,1 a 0,3 entre carteiras de ações muito correlacionadas dificilmente seriam detectadas em tão pouco "
           f"tempo. A ausência de significância deve ser lida como falta de evidência de diferença, e não como prova de "
@@ -963,7 +1065,7 @@ def escrever(D: Dados, A: Artigo):
          "Revisão e reescrita pelo autor"],
         ["Claude Code (Claude Opus 5.5)", "Métodos e resultados",
          "Escrita do código Python (verificação dos dados com a B3, backtest, coleta das carteiras, testes de robustez, "
-         "testes automatizados e site)", "Revisão do código, 40 testes automatizados e conferência dos dados com a B3"],
+         "testes automatizados e site)", "Revisão do código, testes automatizados e conferência dos dados com a B3"],
         ["Claude Code (Claude Opus 5.5)", "Redação desta versão",
          "Geração do rascunho deste artigo (texto, tabelas e figuras) a partir dos arquivos de resultados",
          "Revisão crítica, reescrita e aprovação pelo autor e pelo orientador"],
@@ -986,9 +1088,9 @@ def escrever(D: Dados, A: Artigo):
     # ------------------------------------------------ APÊNDICES
     A.quebra()
     A.secao("Apêndice A – Ações candidatas ao universo de análise (2021 a 2026)")
-    A.par(UNIVERSO_APENDICE.replace("\n", " "), recuo=False, alinhar=WD_ALIGN_PARAGRAPH.JUSTIFY, tam=10, espaco=1.0)
+    A.par(UNIVERSO_APENDICE.replace("\n", " "), recuo=False, alinhar=WD_ALIGN_PARAGRAPH.JUSTIFY, tam=10, espaco=1.0, cru=True)
     A.par("Fonte: elaborado pelo autor com dados do COTAHIST 2021 a 2026 (B3). * Empresa em recuperação judicial ou "
-          "extrajudicial no período.", recuo=False, tam=10, espaco=1.0, antes=6)
+          "extrajudicial no período.", recuo=False, tam=10, espaco=1.0, antes=6, cru=True)
     A.secao("Apêndice B – Exemplo de prompt e de resposta (IA + Markowitz, 04/01/2021)")
     pr = (BT / "ai" / "prompts" / "markowitz_anon").glob("01_*.txt")
     pr = next(pr, None)
@@ -996,11 +1098,11 @@ def escrever(D: Dados, A: Artigo):
         linhas_p = pr.read_text(encoding="utf-8").splitlines()
         trecho = linhas_p[:6] + ["(... uma linha por ação do universo ...)"] + linhas_p[-4:]
         for l in trecho:
-            A.par(l, recuo=False, alinhar=WD_ALIGN_PARAGRAPH.LEFT, tam=9, espaco=1.0)
+            A.par(l, recuo=False, alinhar=WD_ALIGN_PARAGRAPH.LEFT, tam=9, espaco=1.0, cru="codigo")
     resp = BT / "ai_decisions" / "claude" / "markowitz_anon" / "rep01" / "2021-01-04.json"
     if resp.exists():
         A.par("Resposta do modelo (repetição 1):", recuo=False, tam=10, espaco=1.0, antes=8, negrito=True)
-        A.par(resp.read_text(encoding="utf-8"), recuo=False, alinhar=WD_ALIGN_PARAGRAPH.LEFT, tam=9, espaco=1.0)
+        A.par(resp.read_text(encoding="utf-8"), recuo=False, alinhar=WD_ALIGN_PARAGRAPH.LEFT, tam=9, espaco=1.0, cru="codigo")
     A.secao("Apêndice C – Estrutura do código e reprodução")
     for l in ("python b3_cotahist.py — baixa e lê o COTAHIST da B3 (2020-2026)",
               "python verificar_b3.py — confere o Yahoo com a B3 e gera a série corrigida",
@@ -1008,9 +1110,49 @@ def escrever(D: Dados, A: Artigo):
               "python ai/coletar.py --executar — coleta as carteiras das IAs (retoma de onde parou)",
               "python run.py — backtest, testes de Ledoit-Wolf, H4, H5, planilha de resultados e site",
               "python robustez.py — testes de robustez, subperíodos, pós-corte e figuras",
-              "python artigo/gerar_artigo.py — gera este documento a partir dos resultados",
+              "python artigo/gerar_artigo.py — gera este documento (.docx e README do GitHub) a partir dos resultados",
               "python -m pytest test — testes automatizados (sem dados futuros, validador, otimizador, coleta)"):
-        A.par(l, recuo=False, alinhar=WD_ALIGN_PARAGRAPH.LEFT, tam=10, espaco=1.0, recuo_esq=0.6)
+        A.par(l, recuo=False, alinhar=WD_ALIGN_PARAGRAPH.LEFT, tam=10, espaco=1.0, recuo_esq=0.6, cru="codigo")
+
+
+README_TOPO = """> **Etapa 3 – Resultados, robustez e rascunho do artigo (estrutura IMRaD, normas ABNT).**
+> Versão para impressão (A4, Times New Roman 12, espaçamento 1,5, margens 3/2 cm):
+> [`artigo/Artigo_Etapa3_IA_Markowitz_Sharpe.docx`](artigo/Artigo_Etapa3_IA_Markowitz_Sharpe.docx).
+> Este texto e o .docx são gerados juntos por [`artigo/gerar_artigo.py`](artigo/gerar_artigo.py), com todos os
+> números lidos dos arquivos de resultados. A estrutura do repositório e como reproduzir estão no fim desta página.
+"""
+
+README_FIM = """## SOBRE ESTE REPOSITÓRIO
+
+| Pasta | Conteúdo |
+|---|---|
+| `backtest/` | Código Python do backtest, verificação dos dados com a B3, coleta das IAs, robustez, placebo e site. Detalhes em [`backtest/LEIA-ME.md`](backtest/LEIA-ME.md) |
+| `backtest/ai/prompts/` | Prompts enviados às IAs (anônimos e com nomes reais) |
+| `backtest/ai_decisions/` | Respostas das IAs exatamente como vieram, com as respostas brutas e o log da coleta |
+| `backtest/output/` | Resultados (`resultados.xlsx`, `robustez.xlsx`, `placebo.xlsx`), figuras e o site (`output/site/index.html`) |
+| `artigo/` | O artigo em .docx (ABNT) e o script que gera o .docx e este README |
+| `apresentacao/` | Slides da apresentação em vídeo e as imagens usadas |
+| `Precos_Yahoo_2021_2026.xlsx` | Preços de fechamento do Yahoo Finance usados como base |
+
+### COMO REPRODUZIR
+
+Python 3.12. Dentro de `backtest/`:
+
+```
+pip install -r requirements.txt
+python b3_cotahist.py        # baixa o COTAHIST da B3 (não versionado: ~475 MB)
+python verificar_b3.py       # confere o Yahoo com a B3 e gera a série corrigida
+python run.py                # backtest, testes de Ledoit-Wolf, H4, H5 e site
+python robustez.py           # robustez, subperíodos e pós-corte
+python placebo.py            # 1.000 seleções aleatórias + Markowitz
+python ../artigo/gerar_artigo.py   # gera o .docx e este README
+python -m pytest test -o python_files="*_test.py"
+```
+
+Os caches em `backtest/data/` (preços corrigidos, 2020 do yfinance, CDI do Banco Central) estão no repositório,
+então `run.py` roda sem baixar nada. As respostas das IAs estão gravadas; refazer a coleta (`ai/coletar.py`) é
+opcional e exige as chaves de API como variáveis de ambiente.
+"""
 
 
 def main():
@@ -1018,6 +1160,10 @@ def main():
     A = Artigo()
     escrever(D, A)
     A.salvar(SAIDA)
+    M = ArtigoMD(AQUI.parent)
+    escrever(D, M)
+    (AQUI.parent / "README.md").write_text(README_TOPO + "\n" + M.texto() + "\n---\n\n" + README_FIM, encoding="utf-8")
+    print(f"README do GitHub gravado em {AQUI.parent / 'README.md'} ({M.n_tab} tabelas, {M.n_fig} figuras)")
     corpo = pequeno = 0
     for p in A.doc.paragraphs:
         n = len(p.text.split())
