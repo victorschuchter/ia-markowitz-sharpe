@@ -14,3 +14,7 @@ __pycache__/
 .pytest_cache/
 ~$*
 .env
+
+# Videos (grandes; nao vao para o GitHub)
+apresentacao/*.mp4
+apresentacao/video/

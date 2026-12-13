@@ -2,7 +2,9 @@
 > Versão para impressão (A4, Times New Roman 12, espaçamento 1,5, margens 3/2 cm):
 > [`artigo/Artigo_Etapa3_IA_Markowitz_Sharpe.docx`](artigo/Artigo_Etapa3_IA_Markowitz_Sharpe.docx).
 > Este texto e o .docx são gerados juntos por [`artigo/gerar_artigo.py`](artigo/gerar_artigo.py), com todos os
-> números lidos dos arquivos de resultados. A estrutura do repositório e como reproduzir estão no fim desta página.
+> números lidos dos arquivos de resultados. Os resultados também estão no notebook
+> [`notebook/analise_resultados.ipynb`](notebook/analise_resultados.ipynb). A estrutura do repositório, os dados e como
+> reproduzir estão no fim desta página.
 
 <p align="center"><b>A INTELIGÊNCIA ARTIFICIAL MONTA CARTEIRAS DE AÇÕES MELHORES? CARTEIRAS DE MARKOWITZ CONSTRUÍDAS POR MODELOS DE LINGUAGEM E AVALIADAS PELO ÍNDICE DE SHARPE NO BRASIL (2021-2026)</b></p>
 
@@ -434,6 +436,7 @@ python -m pytest test — testes automatizados (sem dados futuros, validador, ot
 | `backtest/ai/prompts/` | Prompts enviados às IAs (anônimos e com nomes reais) |
 | `backtest/ai_decisions/` | Respostas das IAs exatamente como vieram, com as respostas brutas e o log da coleta |
 | `backtest/output/` | Resultados (`resultados.xlsx`, `robustez.xlsx`, `placebo.xlsx`), figuras e o site (`output/site/index.html`) |
+| `notebook/analise_resultados.ipynb` | Notebook executado com os principais resultados: verificação dos dados, desempenho, testes de Ledoit-Wolf, placebo, H4, H5, robustez e uma resposta da IA ([abrir](notebook/analise_resultados.ipynb)) |
 | `artigo/` | O artigo em .docx (ABNT) e o script que gera o .docx e este README |
 | `apresentacao/` | Slides da apresentação em vídeo e as imagens usadas |
 | `Precos_Yahoo_2021_2026.xlsx` | Preços de fechamento do Yahoo Finance usados como base |
@@ -451,6 +454,7 @@ python robustez.py           # robustez, subperíodos e pós-corte
 python placebo.py            # 1.000 seleções aleatórias + Markowitz
 python ../artigo/gerar_artigo.py   # gera o .docx e este README
 python -m pytest test -o python_files="*_test.py"
+cd .. && python notebook/criar_notebook.py   # atualiza e executa o notebook
 ```
 
 Os caches em `backtest/data/` (preços corrigidos, 2020 do yfinance, CDI do Banco Central) estão no repositório,
