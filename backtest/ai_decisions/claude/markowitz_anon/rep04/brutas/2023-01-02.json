@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9410,
+   "tokens_saida": 28
+  }
+ },
+ "id_resposta": "0501375f-e1f6-41da-93b1-1122dbd2f388",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9659,
+ "tokens_saida": 329,
+ "custo_equivalente_usd": 0.08068059999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.25,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-01-02",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T17:06:36",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A047\",\"A069\",\"A027\",\"A145\",\"A191\",\"A109\",\"A180\",\"A157\",\"A094\",\"A136\",\"A201\",\"A166\",\"A051\",\"A029\",\"A009\",\"A073\",\"A126\",\"A224\",\"A213\",\"A196\",\"A100\",\"A156\",\"A090\",\"A202\",\"A147\",\"A115\",\"A034\",\"A052\"],\"justificativa\":\"Seleção baseada nos maiores índices de Sharpe, priorizando volatilidade e drawdown moderados e momentum de 20 e 60 dias não muito negativo. Foram incluídas ações de beta baixo (como A126, A073, A224, A047 e A094) para ampliar a diversificação e reduzir o risco na otimização de Markowitz. O conjunto de 28 ações dá folga ao teto de 10% por ativo, embora retornos passados não garantam desempenho futuro.\"}"
+}

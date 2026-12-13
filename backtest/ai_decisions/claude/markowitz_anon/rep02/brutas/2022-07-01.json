@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9351,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "f3b3477b-02a4-44b9-86c1-902e1bf4af2f",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9598,
+ "tokens_saida": 308,
+ "custo_equivalente_usd": 0.0797637,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.16,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-07-01",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T17:06:12",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A122\",\"A041\",\"A056\",\"A136\",\"A031\",\"A082\",\"A071\",\"A209\",\"A090\",\"A179\",\"A088\",\"A178\",\"A177\",\"A121\",\"A162\",\"A142\",\"A145\",\"A092\",\"A164\",\"A025\",\"A086\",\"A151\",\"A220\",\"A202\"],\"justificativa\":\"Seleção concentrada nas ações com maior Sharpe anualizado e drawdown contido, que tendem a receber peso na otimização de máximo Sharpe. Foram priorizados nomes com retorno de 60 dias positivo ou resiliente frente ao mercado em queda, além de ativos de baixa volatilidade e beta baixo para diversificação. Incluí 24 ações para dar folga ao teto de 10% e reduzir o risco de erro de estimação.\"}"
+}

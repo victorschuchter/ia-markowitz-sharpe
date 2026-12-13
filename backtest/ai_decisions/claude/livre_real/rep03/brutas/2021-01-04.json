@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8095,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "93c3380a-88fd-436e-a696-b9931b4d093e",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8399,
+ "tokens_saida": 567,
+ "custo_equivalente_usd": 0.0747805,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.94,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-01-04",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:19:19",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"WEGE3\",\"peso\":0.09},{\"ativo\":\"VALE3\",\"peso\":0.08},{\"ativo\":\"FRAS3\",\"peso\":0.07},{\"ativo\":\"TAEE11\",\"peso\":0.09},{\"ativo\":\"UNIP3\",\"peso\":0.06},{\"ativo\":\"SUZB3\",\"peso\":0.07},{\"ativo\":\"KLBN4\",\"peso\":0.05},{\"ativo\":\"TASA3\",\"peso\":0.05},{\"ativo\":\"BRAP4\",\"peso\":0.04},{\"ativo\":\"CRPG5\",\"peso\":0.05},{\"ativo\":\"AGRO3\",\"peso\":0.06},{\"ativo\":\"CAML3\",\"peso\":0.05},{\"ativo\":\"MGLU3\",\"peso\":0.05},{\"ativo\":\"CSNA3\",\"peso\":0.03},{\"ativo\":\"ENGI3\",\"peso\":0.04},{\"ativo\":\"ENEV3\",\"peso\":0.04},{\"ativo\":\"B3SA3\",\"peso\":0.04},{\"ativo\":\"RADL3\",\"peso\":0.04}],\"justificativa\":\"Seleção de ações com Sharpe elevado e momento recente majoritariamente positivo, com pesos maiores nas de menor volatilidade e menor beta. Ativos mais voláteis (CSNA3, TASA3, MGLU3) recebem pesos limitados para controlar o risco. A carteira tem 18 ações, com teto de 9% por ativo, para reduzir o risco específico.\"}"
+}

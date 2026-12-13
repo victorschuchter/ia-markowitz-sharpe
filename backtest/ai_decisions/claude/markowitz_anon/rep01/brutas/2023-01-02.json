@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9410,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "fe6a442d-3d4e-44b6-8f1a-df40c2794ef8",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9659,
+ "tokens_saida": 319,
+ "custo_equivalente_usd": 0.0804776,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.22,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-01-02",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T17:06:31",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A047\",\"A069\",\"A027\",\"A145\",\"A191\",\"A109\",\"A180\",\"A157\",\"A094\",\"A136\",\"A201\",\"A166\",\"A051\",\"A029\",\"A009\",\"A073\",\"A126\",\"A224\",\"A213\",\"A161\",\"A100\",\"A156\",\"A090\",\"A202\",\"A196\"],\"justificativa\":\"Priorizei ações com Sharpe elevado (em geral acima de 0,5), drawdown contido e momentum recente de 20 e 60 dias majoritariamente estável ou positivo. Incluí nomes de beta e volatilidade baixos (A047, A073, A126, A224, A156) para diversificar e reduzir o risco da carteira otimizada. O conjunto de 25 ações dá folga ao otimizador com teto de 10%, mas o desempenho passado pode não se repetir.\"}"
+}

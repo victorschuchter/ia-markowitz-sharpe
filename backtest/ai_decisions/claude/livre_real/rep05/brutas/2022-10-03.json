@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 10043,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "ad9f10aa-d415-407c-ac5a-d2aa543f9c3f",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10349,
+ "tokens_saida": 590,
+ "custo_equivalente_usd": 0.0910363,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.8,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-10-03",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:21:05",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"KEPL3\",\"peso\":0.07},{\"ativo\":\"HYPE3\",\"peso\":0.07},{\"ativo\":\"ABCB4\",\"peso\":0.07},{\"ativo\":\"PETR3\",\"peso\":0.06},{\"ativo\":\"LAND3\",\"peso\":0.06},{\"ativo\":\"CMIG3\",\"peso\":0.06},{\"ativo\":\"BBAS3\",\"peso\":0.05},{\"ativo\":\"BBSE3\",\"peso\":0.05},{\"ativo\":\"CPFE3\",\"peso\":0.05},{\"ativo\":\"UNIP6\",\"peso\":0.05},{\"ativo\":\"ORVR3\",\"peso\":0.06},{\"ativo\":\"SBSP3\",\"peso\":0.06},{\"ativo\":\"ITUB4\",\"peso\":0.06},{\"ativo\":\"MILS3\",\"peso\":0.05},{\"ativo\":\"CURY3\",\"peso\":0.04},{\"ativo\":\"TAEE11\",\"peso\":0.04},{\"ativo\":\"LOGN3\",\"peso\":0.03},{\"ativo\":\"MDIA3\",\"peso\":0.04},{\"ativo\":\"AALR3\",\"peso\":0.03}],\"justificativa\":\"Seleção de ações com Sharpe alto e, na maioria, retorno positivo em 60 dias, priorizando volatilidade e drawdown moderados. Os pesos são maiores nos ativos com melhor relação risco-retorno e menores nos mais voláteis ou com queda recente forte. São 19 ações com betas variados e predominantemente baixos, para diversificar e limitar o risco de mercado.\"}"
+}

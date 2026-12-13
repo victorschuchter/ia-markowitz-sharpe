@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8359,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "ef06c817-5448-4e39-9d00-1a2ce59bcdca",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8608,
+ "tokens_saida": 339,
+ "custo_equivalente_usd": 0.0723645,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.36,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-10-01",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T17:05:43",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A032\",\"A041\",\"A046\",\"A173\",\"A022\",\"A168\",\"A004\",\"A167\",\"A148\",\"A087\",\"A005\",\"A183\",\"A158\",\"A017\",\"A045\",\"A019\",\"A065\",\"A066\",\"A163\",\"A070\",\"A150\",\"A043\",\"A096\",\"A028\",\"A102\"],\"justificativa\":\"Seleção de ações com Sharpe elevado na janela de 245 pregões, priorizando drawdown contido e tendência de 60 dias positiva ou pouco negativa. Inclui nomes de baixa volatilidade e beta reduzido (A017, A045, A066, A158) para diversificar e estabilizar a carteira. Foram evitadas, em geral, ações de volatilidade extrema ou em forte queda recente, para reduzir o risco de sobreajuste na otimização; A065 é exceção, pelo Sharpe e momentum altos.\"}"
+}

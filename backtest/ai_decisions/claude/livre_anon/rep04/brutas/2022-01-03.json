@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8558,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "33926b0e-d3f1-4db3-8fd0-30d094a6b2b3",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8863,
+ "tokens_saida": 531,
+ "custo_equivalente_usd": 0.07781880000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.43,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-01-03",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T17:00:43",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A205\",\"peso\":0.1},{\"ativo\":\"A202\",\"peso\":0.07},{\"ativo\":\"A173\",\"peso\":0.07},{\"ativo\":\"A061\",\"peso\":0.06},{\"ativo\":\"A119\",\"peso\":0.05},{\"ativo\":\"A046\",\"peso\":0.07},{\"ativo\":\"A014\",\"peso\":0.07},{\"ativo\":\"A161\",\"peso\":0.07},{\"ativo\":\"A187\",\"peso\":0.06},{\"ativo\":\"A088\",\"peso\":0.06},{\"ativo\":\"A160\",\"peso\":0.06},{\"ativo\":\"A144\",\"peso\":0.05},{\"ativo\":\"A118\",\"peso\":0.04},{\"ativo\":\"A153\",\"peso\":0.04},{\"ativo\":\"A149\",\"peso\":0.04},{\"ativo\":\"A109\",\"peso\":0.03},{\"ativo\":\"A045\",\"peso\":0.03},{\"ativo\":\"A127\",\"peso\":0.03}],\"justificativa\":\"Seleção de ações com Sharpe elevado e, na maioria, tendência de 60 dias positiva, evitando volatilidade e drawdowns extremos. Os pesos equilibram momentum (A205, A202, A173, A061) com ativos de baixa volatilidade e beta reduzido (A161, A187, A088, A109). A diversificação em 18 ações limita o risco específico e o efeito de reversão dos vencedores passados.\"}"
+}

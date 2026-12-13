@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9988,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "b2c3a3f7-bdf6-4bf7-9723-0476ef7f5423",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10294,
+ "tokens_saida": 532,
+ "custo_equivalente_usd": 0.0894318,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.47,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-07-01",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:20:46",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"CMIG3\",\"peso\":0.08},{\"ativo\":\"CPFE3\",\"peso\":0.08},{\"ativo\":\"CPLE3\",\"peso\":0.08},{\"ativo\":\"EGIE3\",\"peso\":0.09},{\"ativo\":\"TAEE11\",\"peso\":0.09},{\"ativo\":\"BBSE3\",\"peso\":0.08},{\"ativo\":\"VIVT3\",\"peso\":0.08},{\"ativo\":\"PETR3\",\"peso\":0.07},{\"ativo\":\"BBAS3\",\"peso\":0.06},{\"ativo\":\"TIMS3\",\"peso\":0.05},{\"ativo\":\"ALUP11\",\"peso\":0.05},{\"ativo\":\"LOGN3\",\"peso\":0.04},{\"ativo\":\"BEEF3\",\"peso\":0.04},{\"ativo\":\"HYPE3\",\"peso\":0.04},{\"ativo\":\"AALR3\",\"peso\":0.03},{\"ativo\":\"BMEB4\",\"peso\":0.04}],\"justificativa\":\"A carteira prioriza ações com Sharpe positivo, baixa volatilidade, beta reduzido e drawdown contido, dado o mercado em forte queda. Os maiores pesos estão em nomes defensivos e com força relativa em 60 dias, com posições menores em ativos de maior retorno e volatilidade. São 16 ações, com limite de 9% por ativo para diversificar o risco específico.\"}"
+}

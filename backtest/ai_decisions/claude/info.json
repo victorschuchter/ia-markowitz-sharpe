@@ -1,0 +1,20 @@
+{
+ "provedor": "claude_code",
+ "modelo_pedido": "claude-opus-5-5",
+ "modelos_devolvidos": [
+  "claude-opus-5-5"
+ ],
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "coleta_inicio": "2026-12-12T16:59:41",
+ "coleta_fim": "2026-12-12T21:29:28",
+ "chamadas": 480,
+ "tokens_entrada": 4465386,
+ "tokens_saida": 221062,
+ "motivos_parada": {
+  "completed": 480
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8740,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "559519b1-8e47-4ec7-916d-502c213dc935",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8989,
+ "tokens_saida": 307,
+ "custo_equivalente_usd": 0.07481059999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.16,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-01-02",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T17:07:13",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A035\",\"A116\",\"A132\",\"A041\",\"A145\",\"A206\",\"A154\",\"A182\",\"A118\",\"A177\",\"A042\",\"A025\",\"A013\",\"A204\",\"A091\",\"A056\",\"A119\",\"A152\",\"A099\",\"A098\",\"A179\",\"A012\",\"A017\",\"A067\",\"A130\",\"A006\"],\"justificativa\":\"Seleção das ações com maior Sharpe em 247 pregões, priorizando drawdown contido e retornos positivos em 20 e 60 dias. Inclui vários ativos de beta baixo (A206, A041, A006, A035, A154) para favorecer a diversificação na otimização de Markowitz. O conjunto de 26 nomes reduz o risco de concentração e de erro de estimação, embora retornos passados não garantam resultados futuros.\"}"
+}

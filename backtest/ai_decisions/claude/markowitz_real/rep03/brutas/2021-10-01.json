@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8917,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "1dffc93a-42fc-41a4-8961-6eb00a975211",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9166,
+ "tokens_saida": 404,
+ "custo_equivalente_usd": 0.0781843,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.48,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-10-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:25:33",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"UNIP3\",\"FRAS3\",\"FESA4\",\"CMIG3\",\"CMIG4\",\"TAEE11\",\"TAEE3\",\"PRIO3\",\"LEVE3\",\"CGRA4\",\"SMTO3\",\"VULC3\",\"UNIP6\",\"BRKM3\",\"SIMH3\",\"RAPT3\",\"AGRO3\",\"WHRL4\",\"PGMN3\",\"MTSA4\",\"SLCE3\",\"CRPG5\",\"ITSA4\",\"CPLE3\",\"PETR3\"],\"justificativa\":\"Seleção priorizou Sharpe elevado em 245 pregões, com volatilidade e drawdown moderados e, na maioria dos casos, retornos recentes (20 e 60 dias) resilientes. Foram incluídos ativos de beta baixo (TAEE, WHRL4, PGMN3, CPLE3) e de perfis de risco distintos para favorecer a diversificação na otimização. Evitaram-se papéis de volatilidade extrema ou com forte deterioração recente, apesar de retornos anuais altos.\"}"
+}

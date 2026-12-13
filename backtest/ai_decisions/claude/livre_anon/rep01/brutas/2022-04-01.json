@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8792,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "22ed1bea-6400-4839-b1e4-dab9d192c2d1",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9099,
+ "tokens_saida": 527,
+ "custo_equivalente_usd": 0.0796502,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.45,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-04-01",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T17:00:49",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A197\",\"peso\":0.07},{\"ativo\":\"A207\",\"peso\":0.07},{\"ativo\":\"A143\",\"peso\":0.06},{\"ativo\":\"A184\",\"peso\":0.07},{\"ativo\":\"A120\",\"peso\":0.07},{\"ativo\":\"A101\",\"peso\":0.06},{\"ativo\":\"A182\",\"peso\":0.06},{\"ativo\":\"A065\",\"peso\":0.05},{\"ativo\":\"A125\",\"peso\":0.05},{\"ativo\":\"A072\",\"peso\":0.05},{\"ativo\":\"A115\",\"peso\":0.07},{\"ativo\":\"A192\",\"peso\":0.07},{\"ativo\":\"A082\",\"peso\":0.06},{\"ativo\":\"A213\",\"peso\":0.04},{\"ativo\":\"A049\",\"peso\":0.03},{\"ativo\":\"A070\",\"peso\":0.04},{\"ativo\":\"A095\",\"peso\":0.03},{\"ativo\":\"A152\",\"peso\":0.03},{\"ativo\":\"A058\",\"peso\":0.02}],\"justificativa\":\"Seleção de ações com Sharpe alto, drawdown contido e, em geral, momentum positivo em 60 dias. Os pesos favorecem ativos de menor volatilidade e beta, com diversificação em 19 nomes e máximo de 7% por ação. Retornos passados não garantem resultados futuros, e as correlações entre os ativos não estavam disponíveis.\"}"
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9890,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "db134334-f467-4ffb-9da2-763bdf605d80",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10196,
+ "tokens_saida": 558,
+ "custo_equivalente_usd": 0.089158,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.31,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-07-01",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:22:34",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"FRAS3\",\"peso\":0.09},{\"ativo\":\"CXSE3\",\"peso\":0.09},{\"ativo\":\"PETR4\",\"peso\":0.08},{\"ativo\":\"CLSC4\",\"peso\":0.08},{\"ativo\":\"SAPR11\",\"peso\":0.07},{\"ativo\":\"SBSP3\",\"peso\":0.07},{\"ativo\":\"ITUB3\",\"peso\":0.07},{\"ativo\":\"BAZA3\",\"peso\":0.05},{\"ativo\":\"BMEB4\",\"peso\":0.05},{\"ativo\":\"CEBR3\",\"peso\":0.04},{\"ativo\":\"CURY3\",\"peso\":0.04},{\"ativo\":\"DIRR3\",\"peso\":0.04},{\"ativo\":\"EALT4\",\"peso\":0.04},{\"ativo\":\"WEGE3\",\"peso\":0.04},{\"ativo\":\"BBSE3\",\"peso\":0.05},{\"ativo\":\"EQPA3\",\"peso\":0.03},{\"ativo\":\"DMVF3\",\"peso\":0.03},{\"ativo\":\"SUZB3\",\"peso\":0.04}],\"justificativa\":\"Seleção de ações com Sharpe elevado, volatilidade e drawdown moderados e, em geral, tendência recente favorável. Pesos maiores vão para ativos de menor volatilidade e beta baixo, e menores para os mais voláteis. A diversificação em 18 nomes reduz o risco específico, mas retornos passados não garantem resultados futuros.\"}"
+}

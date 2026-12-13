@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9164,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "77924c12-cee9-4e60-8a70-76a51e7aabc7",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9413,
+ "tokens_saida": 352,
+ "custo_equivalente_usd": 0.079145,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.11,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-01-02",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T17:07:59",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A027\",\"A029\",\"A041\",\"A050\",\"A070\",\"A108\",\"A131\",\"A206\",\"A207\",\"A035\",\"A148\",\"A161\",\"A039\",\"A172\",\"A211\",\"A168\",\"A203\",\"A215\",\"A144\",\"A046\",\"A115\",\"A060\"],\"justificativa\":\"Selecionei ações com Sharpe positivo em 250 dias, priorizando as de Sharpe mais alto, volatilidade e drawdown moderados e beta baixo, para favorecer a diversificação na otimização. Incluí nomes com momentum recente positivo (20 e 60 dias) e poucos ativos de alto retorno e alta volatilidade, cujo risco é limitado pelo teto de 10%. Evitei ações com Sharpe negativo ou queda recente acentuada; a principal exceção é A148, que caiu nos últimos 20 dias, mas tem o maior Sharpe da tabela.\"}"
+}

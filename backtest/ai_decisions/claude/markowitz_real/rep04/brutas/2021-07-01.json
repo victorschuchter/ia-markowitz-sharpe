@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8345,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "4ff0310a-c323-4260-9d45-3f3edafcd3eb",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8593,
+ "tokens_saida": 404,
+ "custo_equivalente_usd": 0.0735431,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.93,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-07-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T21:25:24",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"UNIP3\",\"CRPG5\",\"UNIP6\",\"FRAS3\",\"MTSA4\",\"BRAP4\",\"VALE3\",\"SLCE3\",\"TAEE11\",\"PTBL3\",\"BRKM3\",\"FESA4\",\"KEPL3\",\"SHUL4\",\"LEVE3\",\"SMTO3\",\"ALPA3\",\"BMEB4\",\"WHRL4\",\"ALUP4\",\"MNPR3\",\"TASA3\",\"CSNA3\",\"GOAU3\",\"KLBN3\",\"TOTS3\",\"AGRO3\",\"PCAR3\"],\"justificativa\":\"Seleção focada em Sharpe alto com drawdown contido e beta baixo ou moderado, favorecendo a otimização de Markowitz. Combina ações com momento positivo em 20 e 60 dias e nomes de baixa volatilidade (TAEE11, WHRL4, ALUP4) para diversificar o risco. Evitei papéis com volatilidade extrema e incluí em geral só uma classe por empresa, para reduzir a concentração e o erro de estimação.\"}"
+}

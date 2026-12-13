@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 7836,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "95024e4b-3be3-4b38-a678-8c90899f8f4a",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8142,
+ "tokens_saida": 604,
+ "custo_equivalente_usd": 0.0734386,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.81,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-07-01",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T17:00:15",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A077\",\"peso\":0.09},{\"ativo\":\"A181\",\"peso\":0.09},{\"ativo\":\"A176\",\"peso\":0.07},{\"ativo\":\"A142\",\"peso\":0.07},{\"ativo\":\"A063\",\"peso\":0.06},{\"ativo\":\"A184\",\"peso\":0.06},{\"ativo\":\"A076\",\"peso\":0.06},{\"ativo\":\"A059\",\"peso\":0.05},{\"ativo\":\"A033\",\"peso\":0.05},{\"ativo\":\"A053\",\"peso\":0.04},{\"ativo\":\"A166\",\"peso\":0.04},{\"ativo\":\"A143\",\"peso\":0.05},{\"ativo\":\"A156\",\"peso\":0.04},{\"ativo\":\"A023\",\"peso\":0.03},{\"ativo\":\"A161\",\"peso\":0.03},{\"ativo\":\"A098\",\"peso\":0.03},{\"ativo\":\"A106\",\"peso\":0.03},{\"ativo\":\"A049\",\"peso\":0.03},{\"ativo\":\"A179\",\"peso\":0.02},{\"ativo\":\"A018\",\"peso\":0.02},{\"ativo\":\"A155\",\"peso\":0.02},{\"ativo\":\"A070\",\"peso\":0.02}],\"justificativa\":\"A carteira prioriza ações com Sharpe alto, drawdown contido e momentum positivo em 60 dias, com pesos maiores para as de menor volatilidade e beta. A diversificação em 22 ativos e pesos de até 9% limitam o risco específico, e os nomes mais voláteis recebem pesos pequenos. As estatísticas são passadas e não garantem retorno futuro; as correlações entre os ativos não foram fornecidas.\"}"
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8882,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "d32d362c-ad00-4a34-8e01-38563e7f7358",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9187,
+ "tokens_saida": 563,
+ "custo_equivalente_usd": 0.08108320000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.6,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-04-01",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T17:03:36",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A129\",\"peso\":0.1},{\"ativo\":\"A201\",\"peso\":0.1},{\"ativo\":\"A047\",\"peso\":0.09},{\"ativo\":\"A193\",\"peso\":0.07},{\"ativo\":\"A132\",\"peso\":0.07},{\"ativo\":\"A105\",\"peso\":0.07},{\"ativo\":\"A178\",\"peso\":0.05},{\"ativo\":\"A055\",\"peso\":0.05},{\"ativo\":\"A210\",\"peso\":0.05},{\"ativo\":\"A179\",\"peso\":0.04},{\"ativo\":\"A057\",\"peso\":0.04},{\"ativo\":\"A043\",\"peso\":0.04},{\"ativo\":\"A048\",\"peso\":0.03},{\"ativo\":\"A039\",\"peso\":0.03},{\"ativo\":\"A167\",\"peso\":0.04},{\"ativo\":\"A069\",\"peso\":0.03},{\"ativo\":\"A072\",\"peso\":0.04},{\"ativo\":\"A202\",\"peso\":0.03},{\"ativo\":\"A095\",\"peso\":0.02},{\"ativo\":\"A081\",\"peso\":0.01}],\"justificativa\":\"A carteira prioriza ações com Sharpe elevado, drawdown contido e momentum positivo em 60 dias, com pesos maiores para as de menor volatilidade. A diversificação em 20 ativos, vários de beta baixo, busca reduzir o risco específico e a sensibilidade ao mercado. Ativos muito voláteis, como A081, têm peso mínimo, e retornos passados não garantem resultados futuros.\"}"
+}

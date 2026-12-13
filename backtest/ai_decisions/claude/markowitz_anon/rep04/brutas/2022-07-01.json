@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9351,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "588428a6-51d0-4f05-af4f-a19caa28839c",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9600,
+ "tokens_saida": 314,
+ "custo_equivalente_usd": 0.0798997,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.05,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-07-01",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T17:06:16",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A122\",\"A041\",\"A056\",\"A136\",\"A031\",\"A082\",\"A071\",\"A209\",\"A090\",\"A179\",\"A088\",\"A178\",\"A177\",\"A121\",\"A123\",\"A162\",\"A145\",\"A092\",\"A142\",\"A025\",\"A164\",\"A151\",\"A086\",\"A220\"],\"justificativa\":\"Selecionei ações com os maiores índices de Sharpe em 248 pregões, priorizando drawdown contido e retorno de 60 dias resiliente frente ao mercado. Incluí nomes de baixa volatilidade e beta baixo (A088, A121, A123, A162, A164, A151) para diversificar e reduzir o risco da carteira. A lista de 24 ativos dá folga ao otimizador com o teto de 10%, mas o desempenho passado pode não se repetir.\"}"
+}

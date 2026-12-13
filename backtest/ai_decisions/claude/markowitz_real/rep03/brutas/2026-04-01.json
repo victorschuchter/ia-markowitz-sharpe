@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8931,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "7baadd23-e471-43b8-afd6-1e723c72b778",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9181,
+ "tokens_saida": 370,
+ "custo_equivalente_usd": 0.0776257,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.45,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2026-04-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:29:01",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"CSMG3\",\"CLSC4\",\"CEBR3\",\"FIQE3\",\"PINE4\",\"JHSF3\",\"ITUB3\",\"CPLE3\",\"BRSR3\",\"TIMS3\",\"VIVT3\",\"ENEV3\",\"SBSP3\",\"UGPA3\",\"PRIO3\",\"PETR4\",\"MTSA4\",\"CMIG4\",\"VALE3\",\"TEND3\",\"SEER3\",\"BEES3\",\"TECN3\",\"EUCA4\"],\"justificativa\":\"Selecionei ações com Sharpe elevado, drawdown contido e, na maioria, momento positivo em 20 e 60 dias. Incluí ativos de beta baixo (CLSC4, CEBR3, BEES3, PETR4, PRIO3, MTSA4) para reduzir a correlação e favorecer a otimização de Markowitz. A lista combina perfis de risco distintos para limitar a concentração e a dependência de retornos passados extremos.\"}"
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9789,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "f22b665c-7fa3-40a7-b449-eb8f5c5096cd",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10094,
+ "tokens_saida": 557,
+ "custo_equivalente_usd": 0.0883119,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.48,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-01-02",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T21:23:08",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"WEGE3\",\"peso\":0.1},{\"ativo\":\"CLSC4\",\"peso\":0.1},{\"ativo\":\"KLBN3\",\"peso\":0.09},{\"ativo\":\"PSSA3\",\"peso\":0.09},{\"ativo\":\"CMIG4\",\"peso\":0.08},{\"ativo\":\"BBSE3\",\"peso\":0.09},{\"ativo\":\"FRAS3\",\"peso\":0.07},{\"ativo\":\"KLBN11\",\"peso\":0.05},{\"ativo\":\"SBSP3\",\"peso\":0.06},{\"ativo\":\"PETR4\",\"peso\":0.05},{\"ativo\":\"SUZB3\",\"peso\":0.04},{\"ativo\":\"BMEB4\",\"peso\":0.04},{\"ativo\":\"CXSE3\",\"peso\":0.04},{\"ativo\":\"TECN3\",\"peso\":0.03},{\"ativo\":\"TTEN3\",\"peso\":0.03},{\"ativo\":\"TGMA3\",\"peso\":0.04}],\"justificativa\":\"Seleção de ações com Sharpe positivo, volatilidade e drawdown contidos e beta baixo, com pesos maiores nas de melhor relação risco-retorno. Posições menores em nomes mais voláteis com momento favorável (BMEB4, TECN3, TTEN3) complementam o retorno. A concentração em papéis correlacionados (KLBN3/KLBN11/SUZB3) foi limitada, e o desempenho passado não garante resultados futuros.\"}"
+}

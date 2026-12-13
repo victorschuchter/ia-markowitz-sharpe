@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9116,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "46310a4b-7436-428b-8f72-8d424dd2028d",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9364,
+ "tokens_saida": 390,
+ "custo_equivalente_usd": 0.0795082,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.33,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-01-03",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T21:25:47",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"UNIP3\",\"UNIP6\",\"BRKM5\",\"FESA4\",\"EQPA3\",\"BMEB4\",\"SLCE3\",\"CMIG3\",\"KEPL3\",\"TAEE11\",\"TAEE4\",\"FRAS3\",\"CLSC4\",\"SMTO3\",\"TASA4\",\"EALT4\",\"GOAU3\",\"VIVT3\",\"MTSA4\",\"AGRO3\",\"HAGA3\",\"PETR3\",\"BRAP3\",\"LOGN3\"],\"justificativa\":\"Priorizei ações com Sharpe elevado, drawdown moderado e retornos recentes de 20 e 60 dias em geral positivos. Incluí nomes de beta e volatilidade baixos (TAEE11, TAEE4, VIVT3, BMEB4, EQPA3, MTSA4) para diversificar e reduzir o risco na otimização. Evitei ativos com volatilidade extrema ou drawdowns muito profundos, cujo Sharpe histórico tende a ser menos confiável.\"}"
+}

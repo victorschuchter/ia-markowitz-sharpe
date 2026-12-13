@@ -1,0 +1,897 @@
+<title>Carteiras IA × Markowitz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: painel de pesquisa em coluna única; cabeçalho com regras do backtest, navegação fixa por seção,
+   resumo antes do detalhe. Neutros frios (tela de pregão), uma cor fixa por estratégia. */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --surface-2: #eef1f4; --line: #dde2e8; --line-2: #c9d0d8;
+  --ink: #0f1419; --ink-2: #4a5563; --ink-3: #6b7685;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
+  --ref: #8a929c;
+  --good: #0ca30c; --bad: #d03b3b;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1114; --surface: #161a1f; --surface-2: #1d2228; --line: #2a3038; --line-2: #39414b;
+    --ink: #e7ebf0; --ink-2: #a5afbb; --ink-3: #808b98;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+    --ref: #8d96a1; --good: #2fb52f; --bad: #e66767;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1114; --surface: #161a1f; --surface-2: #1d2228; --line: #2a3038; --line-2: #39414b;
+  --ink: #e7ebf0; --ink-2: #a5afbb; --ink-3: #808b98;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+  --ref: #8d96a1; --good: #2fb52f; --bad: #e66767;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.1; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 68ch; color: var(--ink-2); }
+.num, td.n, .mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+
+header.top { display: grid; gap: 14px; }
+.regras { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--ink-2); }
+.regras b { color: var(--ink); font-weight: 500; }
+
+nav.secoes { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap;
+  padding-block: 10px; margin-top: -24px; }
+nav.secoes a { color: var(--ink-2); text-decoration: none; font-size: 0.88rem; padding: 4px 2px; border-bottom: 2px solid transparent; }
+nav.secoes a:hover { color: var(--ink); border-bottom-color: var(--line-2); }
+nav.secoes .spacer { flex: 1; }
+
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; overflow: hidden; }
+.seg button { font: 500 0.8rem var(--font-body); background: transparent; color: var(--ink-2); border: 0; padding: 5px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+button:focus-visible, select:focus-visible, a:focus-visible, .chip:focus-visible, .hm-col:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+
+section { display: grid; gap: 18px; scroll-margin-top: 64px; }
+.sec-head { display: grid; gap: 6px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; display: grid; gap: 12px; min-width: 0; }
+.card .nome { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.95rem; }
+.sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.card .final { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.card .final small { font-family: var(--font-data); font-size: 0.8rem; font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 0; }
+.stats div { display: grid; gap: 0; }
+.stats dt { font-size: 0.75rem; color: var(--ink-3); }
+.stats dd { margin: 0; font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.faixa { font-size: 0.78rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 8px; }
+.tag { white-space: nowrap; font: 500 0.68rem var(--font-data); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); border: 1px solid var(--line-2); border-radius: 999px; padding: 1px 7px; margin-left: auto; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; min-width: 0; }
+.chart { position: relative; width: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.83rem; color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 8px; cursor: pointer; }
+.chip[aria-pressed="false"] { opacity: 0.45; }
+.chip .sw { width: 10px; height: 10px; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 0.75rem; border-bottom: 1px solid var(--line-2); padding: 6px 10px; white-space: nowrap; }
+td { border-bottom: 1px solid var(--line); padding: 6px 10px; white-space: nowrap; }
+td.n, th.n { text-align: right; }
+td.wrap-txt { white-space: normal; min-width: 220px; color: var(--ink-2); }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+.pill { display: inline-block; font: 500 0.72rem var(--font-body); border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; }
+.controls label { display: grid; gap: 4px; font-size: 0.75rem; color: var(--ink-3); }
+select { font: 0.9rem var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r); padding: 6px 8px; max-width: 100%; }
+.btn { font: 500 0.85rem var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r); padding: 6px 12px; cursor: pointer; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.kpis { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.kpi { display: grid; } .kpi span { font-size: 0.75rem; color: var(--ink-3); } .kpi b { font: 500 1.05rem var(--font-data); font-variant-numeric: tabular-nums; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 900px) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+
+.hm { display: grid; gap: 1px; font-size: 0.7rem; min-width: max-content; }
+.hm-row { display: contents; }
+.hm-t { font-family: var(--font-data); padding-right: 8px; color: var(--ink-2); position: sticky; left: 0; background: var(--surface); display: flex; align-items: center; }
+.hm-c { width: 26px; height: 18px; border-radius: 2px; }
+.hm-col { background: none; border: 0; font-size: inherit; font-family: var(--font-data); color: var(--ink-3); writing-mode: vertical-rl; transform: rotate(180deg); padding: 4px 0; cursor: pointer; text-align: left; height: 44px; }
+.hm-col.ativo { color: var(--ink); font-weight: 500; }
+.hm-legend { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--ink-3); }
+.hm-legend .bar { width: 140px; height: 8px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in oklab, var(--s1) 8%, var(--surface)), var(--s1)); }
+
+.classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.classe { border-left: 3px solid var(--line-2); padding: 4px 0 4px 12px; display: grid; }
+.classe b { font: 600 1.5rem var(--font-display); font-variant-numeric: tabular-nums; }
+.classe span { font-size: 0.82rem; color: var(--ink-2); }
+.classe.fix { border-left-color: var(--s1); }
+.vazio { border: 1px dashed var(--line-2); border-radius: var(--r); padding: 20px; color: var(--ink-2); display: grid; gap: 8px; }
+.vazio code { font-family: var(--font-data); font-size: 0.85rem; color: var(--ink); background: var(--surface-2); padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+footer { font-size: 0.8rem; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 14px; }
+[hidden] { display: none !important; }
+/* Jogo "Você × IA" */
+.convite { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; background: var(--surface); border: 1px solid var(--line);
+  border-left: 3px solid var(--ink); border-radius: var(--r); padding: 12px 16px; }
+.convite p { flex: 1 1 320px; }
+.btn.forte { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.forte:disabled { background: var(--surface-2); color: var(--ink-3); border-color: var(--line-2); }
+.passo { display: flex; align-items: baseline; gap: 10px; }
+.passo .n { font: 600 0.8rem var(--font-data); color: var(--bg); background: var(--ink); border-radius: 999px; width: 22px; height: 22px;
+  display: inline-grid; place-items: center; flex: none; }
+.jg-barra { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 52px); z-index: 4; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px 18px; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r); padding: 10px 14px; }
+.jg-barra .msg { font-size: 0.82rem; color: var(--ink-2); flex: 1 1 220px; }
+.jg-barra .msg.erro { color: var(--bad); }
+.jg-tab-box { max-height: 480px; overflow: auto; padding: 0; }
+#jg-tab thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; cursor: pointer; user-select: none; }
+#jg-tab thead th[aria-sort="ascending"]::after { content: " ▲"; } #jg-tab thead th[aria-sort="descending"]::after { content: " ▼"; }
+#jg-tab tr.sel td { background: color-mix(in oklab, var(--s1) 10%, var(--surface)); }
+#jg-tab input[type="number"] { width: 68px; font: 0.85rem var(--font-data); text-align: right; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line-2); border-radius: 4px; padding: 2px 4px; }
+#jg-tab input[type="number"]:disabled { opacity: 0.35; }
+#jg-tab input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--ink); }
+input[type="search"] { font: 0.9rem var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line-2);
+  border-radius: var(--r); padding: 6px 8px; width: 150px; }
+.podio { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.podio .lug { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+.podio .lug.voce { border: 2px solid var(--ink); }
+.podio .pos-n { font: 500 0.72rem var(--font-data); color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
+.podio .quem { display: flex; gap: 6px; align-items: center; font-weight: 600; font-size: 0.9rem; }
+.podio .ret { font: 600 1.5rem var(--font-display); font-variant-numeric: tabular-nums; }
+.podio .det { font: 0.75rem var(--font-data); color: var(--ink-3); }
+.veredito { font: 600 1.25rem var(--font-display); }
+blockquote.fala { margin: 0; border-left: 3px solid var(--s2); padding: 4px 0 4px 14px; color: var(--ink-2); font-style: italic; max-width: 75ch; }
+@media (max-width: 520px) { .wrap { padding-inline: 16px; } .card .final { font-size: 1.6rem; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">TCC · Economia UFJF · B3 2021–2026</span>
+    <h1>Carteiras IA × Markowitz</h1>
+    <p id="intro"></p>
+    <div class="regras" id="regras"></div>
+    <div class="convite" id="convite" hidden>
+      <p><b style="color:var(--ink)">Você consegue montar uma carteira melhor que a IA?</b> Receba a mesma tabela anônima que o Claude viu, escolha suas ações e veja quem rendeu mais no trimestre seguinte.</p>
+      <a class="btn forte" href="#jogo" style="text-decoration:none">Jogar Você × IA</a>
+    </div>
+  </header>
+
+  <nav class="secoes" aria-label="Seções">
+    <a href="#resumo">Resumo</a><a href="#jogo" id="nav-jogo" hidden>Você × IA</a><a href="#patrimonio">Patrimônio</a><a href="#trimestres">Por trimestre</a>
+    <a href="#carteiras">Carteiras</a><a href="#fronteira">Fronteira</a><a href="#dados">Dados</a><a href="#ias">IAs</a>
+    <span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Custos de transação">
+      <button type="button" id="btn-com" aria-pressed="true">Com custos</button>
+      <button type="button" id="btn-sem" aria-pressed="false">Sem custos</button>
+    </div>
+  </nav>
+
+  <section id="resumo">
+    <div class="sec-head"><h2>Resumo</h2><p id="resumo-txt"></p></div>
+    <div class="cards" id="cards"></div>
+    <div class="panel">
+      <h3>Teste de Ledoit-Wolf: os índices de Sharpe são diferentes?</h3>
+      <p style="margin-top:4px;font-size:0.85rem">Diferença de Sharpe anual e p-valor (H0: Sharpe iguais). Abaixo de 0,05 a diferença é estatisticamente significativa. Sempre com custos.</p>
+      <div class="scroll" style="margin-top:10px"><table id="tab-testes"></table></div>
+    </div>
+  </section>
+
+  <section id="jogo" hidden>
+    <div class="sec-head"><span class="eyebrow">Jogo</span><h2>Você × IA</h2>
+      <p>Você recebe exatamente a tabela que o Claude recebeu naquela data: ações com códigos anônimos (A001, A002…) e estatísticas
+        dos últimos 12 meses, sem nomes e sem nada do futuro. Monte sua carteira com as mesmas regras e compare com o que as IAs
+        e o Markowitz fizeram no trimestre seguinte. Os nomes das empresas só aparecem no fim.</p></div>
+    <div class="controls">
+      <label for="jg-rodada">Rodada (data da compra)<select id="jg-rodada"></select></label>
+      <button class="btn" id="jg-acaso-rodada" type="button">Rodada ao acaso</button>
+      <span class="kpi" style="margin-left:auto"><span>Seu placar</span><b id="jg-placar">–</b></span>
+    </div>
+
+    <div id="jg-montar" style="display:grid;gap:12px">
+      <div class="passo"><span class="n">1</span><h3>Escolha as ações e os pesos</h3></div>
+      <p id="jg-regras" style="font-size:0.88rem"></p>
+      <div class="controls">
+        <label for="jg-busca">Procurar código<input type="search" id="jg-busca" placeholder="ex.: A014"></label>
+        <button class="btn" id="jg-iguais" type="button">Pesos iguais</button>
+        <button class="btn" id="jg-norm" type="button">Ajustar para 100%</button>
+        <button class="btn" id="jg-sortear" type="button">Sortear ao acaso</button>
+        <button class="btn" id="jg-limpar" type="button">Limpar</button>
+      </div>
+      <div class="jg-barra" role="status" aria-live="polite">
+        <span class="kpi"><span>Ações</span><b id="jg-n">0</b></span>
+        <span class="kpi"><span>Soma dos pesos</span><b id="jg-soma">0%</b></span>
+        <span class="msg" id="jg-msg"></span>
+        <button class="btn forte" id="jg-revelar" type="button" disabled>Revelar resultado</button>
+      </div>
+      <div class="panel jg-tab-box"><table id="jg-tab"></table></div>
+    </div>
+
+    <div id="jg-res" hidden style="display:grid;gap:16px">
+      <div class="passo"><span class="n">2</span><h3 id="jg-titulo-res">Resultado</h3></div>
+      <p class="veredito" id="jg-veredito"></p>
+      <div class="podio" id="jg-podio"></div>
+      <div class="panel" style="display:grid;gap:10px">
+        <h3>Patrimônio no trimestre</h3>
+        <p style="font-size:0.85rem">Todos compram no fechamento do dia, pagam 0,3% sobre a compra e seguram as ações até o rebalanceamento seguinte. Para as IAs, a linha é a repetição mediana e a faixa vai da pior à melhor das 5 respostas.</p>
+        <div class="chart" style="height:320px"><canvas id="ch-jogo" aria-label="Patrimônio no trimestre"></canvas></div>
+      </div>
+      <div class="panel" style="display:grid;gap:10px">
+        <h3>Quem eram as suas ações</h3>
+        <p id="jg-comum" style="font-size:0.88rem"></p>
+        <div class="scroll"><table id="jg-nomes"></table></div>
+      </div>
+      <div class="panel" style="display:grid;gap:10px">
+        <h3>O que o Claude disse nesta data</h3>
+        <div id="jg-falas" style="display:grid;gap:12px"></div>
+      </div>
+      <div class="controls"><button class="btn forte" id="jg-denovo" type="button">Jogar outra rodada</button>
+        <button class="btn" id="jg-editar" type="button">Voltar e mudar minha carteira</button></div>
+    </div>
+  </section>
+
+  <section id="patrimonio">
+    <div class="sec-head"><h2>Patrimônio</h2><p>Evolução de R$ 1.000.000 aplicados no primeiro pregão de 2021. Clique na legenda para esconder uma curva. Para as IAs, a linha é a repetição mediana e a faixa sombreada vai da pior à melhor repetição.</p></div>
+    <div class="panel" style="display:grid;gap:14px">
+      <div class="legend" id="leg-pat"></div>
+      <div class="chart" style="height:340px"><canvas id="ch-pat" aria-label="Patrimônio por estratégia"></canvas></div>
+      <div><span class="eyebrow">Queda desde o pico (drawdown)</span>
+        <div class="chart" style="height:170px;margin-top:6px"><canvas id="ch-dd" aria-label="Drawdown por estratégia"></canvas></div></div>
+    </div>
+  </section>
+
+  <section id="trimestres">
+    <div class="sec-head"><h2>Rendimento por trimestre</h2><p>Retorno de cada estratégia entre um rebalanceamento e o seguinte.</p></div>
+    <div class="panel" style="display:grid;gap:14px">
+      <div class="legend" id="leg-tri"></div>
+      <div class="chart" style="height:300px"><canvas id="ch-tri" aria-label="Retorno por trimestre"></canvas></div>
+      <div class="scroll"><table id="tab-tri"></table></div>
+    </div>
+  </section>
+
+  <section id="carteiras">
+    <div class="sec-head"><h2>Carteiras selecionadas</h2><p>Pesos escolhidos em cada rebalanceamento e o que cada ação rendeu até o rebalanceamento seguinte. Contribuição = peso × retorno da ação.</p></div>
+    <div class="controls">
+      <label for="sel-est">Estratégia<select id="sel-est"></select></label>
+      <label for="sel-rep" id="lbl-rep" hidden>Repetição<select id="sel-rep"></select></label>
+      <label for="sel-data">Data da compra<select id="sel-data"></select></label>
+      <button class="btn" id="ant" type="button" aria-label="Rebalanceamento anterior">◀ Anterior</button>
+      <button class="btn" id="prox" type="button" aria-label="Próximo rebalanceamento">Próximo ▶</button>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="split">
+      <div class="panel"><div class="chart" id="pesos-box"><canvas id="ch-pesos" aria-label="Pesos da carteira"></canvas></div></div>
+      <div class="panel scroll"><table id="tab-cart"></table></div>
+    </div>
+    <div class="panel" style="display:grid;gap:10px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between">
+        <h3>Pesos ao longo do tempo</h3>
+        <div class="hm-legend"><span>0%</span><span class="bar"></span><span id="hm-max"></span></div>
+      </div>
+      <p style="font-size:0.85rem">As 40 ações com maior peso médio. Clique num trimestre para abrir aquela carteira.</p>
+      <div class="scroll"><div class="hm" id="hm"></div></div>
+    </div>
+  </section>
+
+  <section id="fronteira">
+    <div class="sec-head"><h2>Fronteira eficiente da 1ª carteira</h2><p id="fr-txt"></p></div>
+    <div class="panel" style="display:grid;gap:12px">
+      <div class="legend" id="leg-fr"></div>
+      <div class="chart" style="height:460px"><canvas id="ch-fr" aria-label="Fronteira eficiente"></canvas></div>
+    </div>
+  </section>
+
+  <section id="dados">
+    <div class="sec-head"><h2>Qualidade dos dados</h2><p>Retornos diários do Yahoo conferidos com o COTAHIST oficial da B3 e com os eventos corporativos da B3. Só os erros inequívocos foram corrigidos.</p></div>
+    <div class="classes" id="classes"></div>
+    <div class="panel"><h3>Casos ambíguos com impacto (decisão manual)</h3>
+      <div class="scroll" style="margin-top:10px"><table id="tab-pend"></table></div></div>
+  </section>
+
+  <section id="ias">
+    <div class="sec-head"><h2>Respostas das IAs</h2><p>Toda resposta passa por um validador: ativo inexistente, peso acima do teto ou soma diferente de 100% é rejeitado, e a carteira anterior é mantida.</p></div>
+    <div id="ias-box"></div>
+  </section>
+
+  <footer id="rodape"></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D = /*__DADOS__*/null;
+
+const nf = (c, d = 0) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(c);
+const brl = v => "R$ " + nf(v, 0);
+const mi = v => "R$ " + nf(v / 1e6, 2) + " mi";
+const pct = (v, d = 1) => (v == null ? "–" : nf(v, d) + "%");
+const sinal = (v, d = 1) => (v == null ? "–" : (v > 0 ? "+" : "") + nf(v, d) + "%");
+const dataBR = s => s.split("-").reverse().join("/");
+const mesAno = s => ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+s.slice(5, 7) - 1] + "/" + s.slice(2, 4);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const cor = e => (e.slot == null ? css("--ref") : css("--s" + ((e.slot % 8) + 1)));
+const el = id => document.getElementById(id);
+const alpha = (hex, a) => { const h = hex.replace("#", ""); const n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16);
+  return `rgba(${n >> 16 & 255}, ${n >> 8 & 255}, ${n & 255}, ${a})`; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+let custo = store.get("custo", "com");
+const ocultas = new Set();
+const charts = {};
+const comCarteira = D.estrategias.filter(e => e.carteiras.length);
+let estSel = comCarteira[0]?.id, idxData = 0;
+const repSel = {};
+const cartsDe = e => (e.reps ? e.reps[repSel[e.id] || e.rep_mediana] : e.carteiras);
+
+function cabecalho() {
+  const m = D.meta;
+  el("intro").textContent = `Backtest com R$ ${nf(m.capital / 1e6, 0)} milhão de ${dataBR(m.inicio)} a ${dataBR(m.fim)}. ` +
+    "Cada trimestre a carteira é refeita só com dados do passado, e o desempenho é medido fora da amostra.";
+  const r = [["Janela", `últimos ${m.janela_meses} meses`], ["Rebalanceamento", "trimestral"],
+             ["Peso máximo", pct(m.peso_max * 100, 0) + " por ação"], ["Custo", pct(m.custo * 100, 1) + " do valor negociado"],
+             ["Universo", `ações com negócio em ≥ ${nf(m.liquidez_min * 100, 0)}% dos pregões e preço ≥ R$ ${nf(m.preco_min, 0)}`],
+             ["Taxa livre de risco", "CDI"]];
+  el("regras").innerHTML = r.map(([k, v]) => `<span>${k}: <b>${v}</b></span>`).join("");
+  el("rodape").textContent = `Gerado em ${dataBR(m.gerado_em.slice(0, 10))} pelo run.py. Preços: Yahoo Finance corrigido com o COTAHIST da B3; CDI: Banco Central (SGS 12).`;
+}
+
+function resumo() {
+  const ests = D.estrategias;
+  const melhor = ests.filter(e => e.tipo !== "ibov").sort((a, b) => b[custo].resumo.sharpe - a[custo].resumo.sharpe)[0];
+  const ib = ests.find(e => e.tipo === "ibov");
+  el("resumo-txt").textContent = melhor
+    ? `${melhor.nome} terminou com ${mi(melhor[custo].resumo.final)} (Sharpe ${nf(melhor[custo].resumo.sharpe, 2)}), contra ${mi(ib.sem.resumo.final)} do Ibovespa. Valores ${custo === "com" ? "depois" : "antes"} dos custos de transação.`
+    : "";
+  el("cards").innerHTML = ests.map(e => {
+    const r = e[custo].resumo, fx = e[custo].faixa;
+    const tag = e.tipo === "ibov" ? '<span class="tag">referência</span>' : e.n_reps ? `<span class="tag">${e.n_reps} repetições</span>` : "";
+    const faixa = fx ? `<div class="faixa">Repetição mediana (${e[custo].rep_mediana}). Todas as repetições: de ${mi(fx.final_min)} a ${mi(fx.final_max)}; Sharpe de ${nf(fx.sharpe_min, 2)} a ${nf(fx.sharpe_max, 2)}.</div>` : "";
+    return `<article class="card"><div class="nome"><span class="sw" style="background:${cor(e)}"></span>${esc(e.nome)}${tag}</div>
+      <div class="final">${mi(r.final)}<small class="${r.ret_total >= 0 ? "pos" : "neg"}">${sinal(r.ret_total, 0)}</small></div>
+      <dl class="stats"><div><dt>Retorno ao ano</dt><dd>${pct(r.ret_anual)}</dd></div><div><dt>Volatilidade</dt><dd>${pct(r.vol)}</dd></div>
+      <div><dt>Índice de Sharpe</dt><dd>${nf(r.sharpe, 2)}</dd></div><div><dt>Maior queda</dt><dd>${pct(r.max_dd)}</dd></div></dl>${faixa}</article>`;
+  }).join("");
+  const nome = c => c.replace(" (com custos)", "");
+  const pill = (ok, txt) => `<span class="pill" style="color:${ok ? css("--good") : css("--ink-3")}">${txt}</span>`;
+  const dif = v => (v > 0 ? "+" : "") + nf(v, 2);
+  const linhasIA = (D.variacao || []).flatMap(g => [["Ibovespa", "ibov"], ["Markowitz sem IA", "mk"]].map(([ref, k]) => {
+    const s = g["reps_significativas_vs_" + k];
+    return `<tr><td>${esc(g.grupo)}</td><td>${ref}</td><td class="n">${dif(g["dif_sharpe_vs_" + k + "_mediana"])} <span style="color:var(--ink-3)">(mediana)</span></td>
+      <td class="n">–</td><td>${pill(s > g.n_reps / 2, `${s} de ${g.n_reps} repetições significativas`)}</td></tr>`; }));
+  el("tab-testes").innerHTML = "<thead><tr><th>Carteira</th><th>Comparada com</th><th class='n'>Diferença de Sharpe</th><th class='n'>p-valor</th><th>Resultado</th></tr></thead><tbody>" +
+    D.testes.filter(t => t.carteira !== "Ibovespa").map(t => `<tr><td>${esc(nome(t.carteira))}</td><td>${esc(nome(t.contra))}</td>
+      <td class="n">${dif(t.dif_sharpe_anual)}</td><td class="n">${nf(t.p_valor, 3)}</td>
+      <td>${pill(t.p_valor < 0.05, t.p_valor < 0.05 ? "significativa" : "não significativa")}</td></tr>`).join("") + linhasIA.join("") + "</tbody>";
+}
+
+function legenda(id, lista, onToggle) {
+  el(id).innerHTML = lista.map(e => `<button type="button" class="chip" data-id="${e.id}" aria-pressed="${!ocultas.has(e.id)}"><span class="sw" style="background:${cor(e)}"></span>${esc(e.nome)}</button>`).join("");
+  el(id).querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    ocultas.has(b.dataset.id) ? ocultas.delete(b.dataset.id) : ocultas.add(b.dataset.id);
+    onToggle();
+  });
+}
+
+function base() {
+  return {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    plugins: { legend: { display: false },
+      tooltip: { backgroundColor: css("--surface"), titleColor: css("--ink"), bodyColor: css("--ink"), borderColor: css("--line-2"),
+                 borderWidth: 1, padding: 10, boxPadding: 4, usePointStyle: true,
+                 titleFont: { family: "IBM Plex Sans", weight: "600" }, bodyFont: { family: "IBM Plex Mono", size: 12 } } },
+    scales: {
+      x: { grid: { display: false }, border: { color: css("--line-2") }, ticks: { color: css("--ink-3"), font: { family: "IBM Plex Mono", size: 11 } } },
+      y: { grid: { color: css("--line") }, border: { display: false }, ticks: { color: css("--ink-3"), font: { family: "IBM Plex Mono", size: 11 } } } },
+  };
+}
+const crosshair = { id: "crosshair", afterDatasetsDraw(c) {
+  const a = c.tooltip?.getActiveElements?.();
+  if (!a || !a.length) return;
+  const x = a[0].element.x, { top, bottom } = c.chartArea, ctx = c.ctx;
+  ctx.save(); ctx.strokeStyle = css("--line-2"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); ctx.restore();
+} };
+
+function novo(id, cfg) { if (!window.Chart) return; charts[id]?.destroy(); charts[id] = new Chart(el(id), cfg); }
+
+function linhasTempo() {
+  const ests = D.estrategias;
+  const visiveis = ests.filter(e => !ocultas.has(e.id));
+  const faixa = e => {               // faixa entre a pior e a melhor repetição de uma IA
+    const b = e[custo].banda;
+    if (!b) return [];
+    const comum = { pointRadius: 0, pointHoverRadius: 0, borderWidth: 0, faixa: true, tension: 0 };
+    return [{ ...comum, label: e.nome + " (pior)", data: b.min, fill: false },
+            { ...comum, label: e.nome + " (melhor)", data: b.max, fill: "-1", backgroundColor: alpha(cor(e), 0.16) }];
+  };
+  const mk = (campo) => ({
+    type: "line",
+    data: { labels: D.datas, datasets: visiveis.flatMap(e => [...(campo === "curva" ? faixa(e) : []),
+      { label: e.nome, data: e[custo][campo], borderColor: cor(e), backgroundColor: cor(e),
+        borderWidth: e.tipo === "ibov" ? 1.5 : 2, borderDash: e.tipo === "ibov" ? [5, 4] : [], pointRadius: 0, pointHoverRadius: 4, tension: 0 }]) },
+    options: Object.assign(base(), { interaction: { mode: "index", intersect: false } }),
+    plugins: [crosshair],
+  });
+  const fmtX = (o) => { o.options.scales.x.ticks.callback = function (v) { return mesAno(this.getLabelForValue(v)); };
+    o.options.scales.x.ticks.maxTicksLimit = 8; o.options.scales.x.ticks.maxRotation = 0;
+    o.options.plugins.tooltip.callbacks = { title: i => dataBR(i[0].label) };
+    o.options.plugins.tooltip.filter = i => !i.dataset.faixa; return o; };
+  const p = fmtX(mk("curva"));
+  p.options.scales.y.ticks.callback = v => "R$ " + nf(v / 1e6, 1) + " mi";
+  p.options.plugins.tooltip.callbacks.label = i => ` ${i.dataset.label}: ${brl(i.raw)}`;
+  p.options.plugins.tooltip.itemSort = (a, b) => b.raw - a.raw;
+  novo("ch-pat", p);
+  const d = fmtX(mk("dd"));
+  d.data.datasets.forEach(s => { s.borderWidth = 1.5; });
+  d.options.scales.y.ticks.callback = v => nf(v, 0) + "%";
+  d.options.plugins.tooltip.callbacks.label = i => ` ${i.dataset.label}: ${pct(i.raw)}`;
+  novo("ch-dd", d);
+  legenda("leg-pat", ests, () => { linhasTempo(); trimestres(); });
+}
+
+function trimestres() {
+  const ests = D.estrategias, visiveis = ests.filter(e => !ocultas.has(e.id));
+  const cfg = { type: "bar",
+    data: { labels: D.trimestres, datasets: visiveis.map(e => ({ label: e.nome, data: e[custo].trimestres, backgroundColor: cor(e),
+      borderRadius: 2, borderSkipped: false, categoryPercentage: 0.8, barPercentage: 0.92 })) },
+    options: base() };
+  cfg.options.scales.y.ticks.callback = v => nf(v, 0) + "%";
+  cfg.options.interaction = { mode: "index", intersect: false };
+  cfg.options.plugins.tooltip.callbacks = { label: i => ` ${i.dataset.label}: ${sinal(i.raw)}` };
+  novo("ch-tri", cfg);
+  legenda("leg-tri", ests, () => { linhasTempo(); trimestres(); });
+  el("tab-tri").innerHTML = `<thead><tr><th>Estratégia</th>${D.trimestres.map(t => `<th class="n">${t}</th>`).join("")}</tr></thead><tbody>` +
+    ests.map(e => `<tr><td><span class="sw" style="background:${cor(e)};display:inline-block;margin-right:6px;vertical-align:-1px"></span>${esc(e.nome)}</td>` +
+      e[custo].trimestres.map(v => `<td class="n ${v >= 0 ? "pos" : "neg"}">${sinal(v)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+}
+
+function controlesCarteira() {
+  el("sel-est").innerHTML = comCarteira.map(e => `<option value="${e.id}">${esc(e.nome)}</option>`).join("");
+  el("sel-est").value = estSel;
+  el("sel-est").onchange = () => { estSel = el("sel-est").value; carteira(); heatmap(); };
+  el("sel-data").onchange = () => { idxData = +el("sel-data").value; carteira(); heatmap(); };
+  el("sel-rep").onchange = () => { repSel[estSel] = el("sel-rep").value; carteira(); heatmap(); };
+  el("ant").onclick = () => { idxData--; carteira(); heatmap(); };
+  el("prox").onclick = () => { idxData++; carteira(); heatmap(); };
+}
+
+function carteira() {
+  const e = comCarteira.find(x => x.id === estSel);
+  if (!e) { el("carteiras").querySelector(".split").innerHTML = "<p>Nenhuma carteira.</p>"; return; }
+  el("lbl-rep").hidden = !e.reps;
+  if (e.reps) {
+    el("sel-rep").innerHTML = Object.keys(e.reps).map(r => `<option value="${r}">${r}${r === e.rep_mediana ? " (mediana)" : ""}</option>`).join("");
+    el("sel-rep").value = repSel[e.id] || e.rep_mediana;
+  }
+  const carts = cartsDe(e);
+  idxData = Math.max(0, Math.min(idxData, carts.length - 1));
+  el("sel-data").innerHTML = carts.map((c, i) => `<option value="${i}">${D.trimestres[i]} · ${dataBR(c.data)}</option>`).join("");
+  el("sel-data").value = idxData;
+  el("ant").disabled = idxData === 0; el("prox").disabled = idxData === carts.length - 1;
+  const c = carts[idxData];
+  const retCart = c.itens.reduce((s, x) => s + x.contrib, 0) * 100;
+  el("kpis").innerHTML = [["Ações", c.n], ["Patrimônio na compra", c.patrimonio != null ? brl(c.patrimonio) : "–"],
+    ["Giro", c.giro != null ? pct(c.giro * 100, 0) : "–"], ["Custos pagos", c.custos != null ? brl(c.custos) : "–"],
+    [`Retorno até ${dataBR(c.ate)}`, `<span class="${retCart >= 0 ? "pos" : "neg"}">${sinal(retCart)}</span>`]]
+    .map(([k, v]) => `<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("");
+
+  el("pesos-box").style.height = Math.max(220, c.itens.length * 22 + 50) + "px";
+  const cfg = { type: "bar", data: { labels: c.itens.map(x => x.t), datasets: [{ data: c.itens.map(x => x.w * 100),
+    backgroundColor: cor(e), borderRadius: 2, borderSkipped: "start", barPercentage: 0.8, categoryPercentage: 0.9 }] }, options: base() };
+  cfg.options.indexAxis = "y";
+  cfg.options.scales.x.grid = { color: css("--line") };
+  cfg.options.scales.x.ticks.callback = v => nf(v, 0) + "%";
+  cfg.options.scales.y.grid = { display: false };
+  cfg.options.scales.y.ticks.autoSkip = false;
+  cfg.options.plugins.tooltip.callbacks = { label: i => { const x = c.itens[i.dataIndex];
+    return [` Peso: ${pct(x.w * 100)}`, ` Retorno no trimestre: ${sinal(x.ret * 100)}`, ` Contribuição: ${sinal(x.contrib * 100, 2)}`]; } };
+  novo("ch-pesos", cfg);
+
+  el("tab-cart").innerHTML = "<thead><tr><th>Ação</th><th class='n'>Peso</th><th class='n'>Valor comprado</th><th class='n'>Retorno da ação</th><th class='n'>Contribuição</th></tr></thead><tbody>" +
+    c.itens.map(x => `<tr><td class="mono">${x.t}</td><td class="n">${pct(x.w * 100)}</td><td class="n">${c.patrimonio != null ? brl(x.w * c.patrimonio) : "–"}</td>
+      <td class="n ${x.ret >= 0 ? "pos" : "neg"}">${sinal(x.ret * 100)}</td><td class="n ${x.contrib >= 0 ? "pos" : "neg"}">${sinal(x.contrib * 100, 2)}</td></tr>`).join("") +
+    `<tr><td><b>Total</b></td><td class="n"><b>${pct(c.itens.reduce((s, x) => s + x.w, 0) * 100)}</b></td><td></td><td></td><td class="n ${retCart >= 0 ? "pos" : "neg"}"><b>${sinal(retCart, 2)}</b></td></tr></tbody>`;
+}
+
+function heatmap() {
+  const e = comCarteira.find(x => x.id === estSel);
+  if (!e) return;
+  const carts = cartsDe(e), soma = {};
+  carts.forEach(c => c.itens.forEach(x => { soma[x.t] = (soma[x.t] || 0) + x.w; }));
+  const top = Object.keys(soma).sort((a, b) => soma[b] - soma[a]).slice(0, 40);
+  const mapa = carts.map(c => Object.fromEntries(c.itens.map(x => [x.t, x.w])));
+  const max = Math.max(...mapa.flatMap(m => Object.values(m)), 0.0001);
+  el("hm-max").textContent = pct(max * 100, 0);
+  const n = carts.length, h = el("hm");
+  h.style.gridTemplateColumns = `auto repeat(${n}, 26px)`;
+  let html = "<div></div>" + D.trimestres.slice(0, n).map((t, i) => `<button type="button" class="hm-col${i === idxData ? " ativo" : ""}" data-i="${i}" title="Abrir a carteira de ${dataBR(carts[i].data)}">${t}</button>`).join("");
+  html += top.map(t => `<div class="hm-t">${t}</div>` + mapa.map((m, i) => {
+    const w = m[t] || 0, a = w ? Math.round(12 + 88 * w / max) : 0;
+    const bg = w ? `color-mix(in oklab, var(--s1) ${a}%, var(--surface))` : "var(--surface-2)";
+    const borda = i === idxData ? ";outline:1px solid var(--ink-2)" : "";
+    return `<div class="hm-c" style="background:${bg}${borda}" title="${t} · ${D.trimestres[i]}: ${w ? pct(w * 100) : "fora"}"></div>`;
+  }).join("")).join("");
+  h.innerHTML = html;
+  h.querySelectorAll(".hm-col").forEach(b => {
+    b.className = "hm-col" + (+b.dataset.i === idxData ? " ativo" : "");
+    b.onclick = () => { idxData = +b.dataset.i; carteira(); heatmap(); };
+  });
+}
+
+function fronteira() {
+  const f = D.fronteira;
+  if (!f) { el("fronteira").hidden = true; return; }
+  const mk = D.estrategias.find(e => e.tipo === "markowitz") || { slot: 0 };
+  const azul = cor(mk);
+  el("fr-txt").textContent = `Estimada em ${dataBR(f.data)} com ${f.n_ret} retornos diários (${dataBR(f.ini)} a ${dataBR(f.fim)}), covariância de Ledoit-Wolf, sem venda a descoberto e peso máximo de 10%. ` +
+    `A carteira de máximo Sharpe prometia retorno de ${pct(f.max_sharpe[1], 0)} ao ano com Sharpe ${nf(f.sharpe, 2)}: é a estimativa dentro da amostra, não o resultado obtido. ` +
+    "Algumas ações ficam acima da fronteira porque, com o teto de 10%, nenhuma carteira pode concentrar tudo numa ação só.";
+  const compradas = f.acoes.filter(a => a.peso > 1e-4), outras = f.acoes.filter(a => a.peso <= 1e-4);
+  const xFim = Math.max(f.superior[f.superior.length - 1][0], f.max_sharpe[0]) * 1.15;
+  const pt = ([x, y]) => ({ x, y });
+  const ds = [
+    { label: "Ações fora da carteira", type: "scatter", data: outras.map(a => ({ x: a.risco, y: a.retorno, a })), backgroundColor: css("--ref"), pointRadius: 3, pointHoverRadius: 5, order: 5 },
+    { label: "Ações compradas", type: "scatter", data: compradas.map(a => ({ x: a.risco, y: a.retorno, a })), backgroundColor: azul, borderColor: css("--surface"), borderWidth: 1.5,
+      pointRadius: compradas.map(a => 4 + a.peso * 60), pointHoverRadius: compradas.map(a => 6 + a.peso * 60), order: 4 },
+    { label: "Fronteira eficiente", type: "line", data: f.superior.map(pt), borderColor: css("--ink"), borderWidth: 2, pointRadius: 0, order: 2 },
+    { label: "Parte ineficiente", type: "line", data: f.inferior.map(pt), borderColor: css("--ink-3"), borderWidth: 1.2, borderDash: [4, 4], pointRadius: 0, order: 3 },
+    { label: "Linha do CDI (inclinação = Sharpe)", type: "line", data: [{ x: 0, y: f.rf }, { x: xFim, y: f.rf + f.sharpe * xFim }], borderColor: azul, borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, order: 3 },
+    { label: "Mínima variância", type: "scatter", data: [pt(f.min_var)], backgroundColor: css("--ink"), borderColor: css("--surface"), borderWidth: 2, pointRadius: 7, order: 1 },
+    { label: "Máximo Sharpe (carteira comprada)", type: "scatter", data: [pt(f.max_sharpe)], backgroundColor: azul, borderColor: css("--surface"), borderWidth: 2.5, pointRadius: 9, order: 0 },
+    { label: "Taxa livre de risco (CDI)", type: "scatter", data: [{ x: 0, y: f.rf }], backgroundColor: azul, borderColor: css("--surface"), borderWidth: 2, pointRadius: 6, order: 1 },
+  ];
+  const cfg = { type: "scatter", data: { datasets: ds }, options: base() };
+  cfg.options.scales.x = Object.assign(cfg.options.scales.x, { type: "linear", min: 0, title: { display: true, text: "Risco (volatilidade anual, %)", color: css("--ink-2") }, grid: { color: css("--line") } });
+  cfg.options.scales.y.title = { display: true, text: "Retorno esperado (média anual, %)", color: css("--ink-2") };
+  cfg.options.scales.x.ticks.callback = v => nf(v, 0) + "%";
+  cfg.options.scales.y.ticks.callback = v => nf(v, 0) + "%";
+  cfg.options.interaction = { mode: "nearest", intersect: true };
+  cfg.options.plugins.tooltip.callbacks = {
+    title: i => { const r = i[0].raw; return r.a ? r.a.ticker : i[0].dataset.label; },
+    label: i => { const r = i.raw; const out = [` Risco: ${pct(r.x)}`, ` Retorno esperado: ${pct(r.y)}`];
+      if (r.a && r.a.peso > 1e-4) out.push(` Peso na carteira: ${pct(r.a.peso * 100)}`);
+      if (i.dataset.label.startsWith("Máximo")) out.push(` Sharpe: ${nf(f.sharpe, 2)}`);
+      return out; } };
+  novo("ch-fr", cfg);
+  el("leg-fr").innerHTML = [["Máximo Sharpe e ações compradas (tamanho = peso)", azul], ["Fronteira eficiente e mínima variância", css("--ink")], ["Ações fora da carteira", css("--ref")]]
+    .map(([t, c]) => `<span class="chip" style="cursor:default"><span class="sw" style="background:${c}"></span>${t}</span>`).join("");
+}
+
+function dados() {
+  const b = D.b3;
+  if (!b) { el("dados").hidden = true; return; }
+  const nomes = { A: "Yahoo confere com a B3 (mantido)", B: "Erro do Yahoo, corrigido pela B3", C: "Evento corporativo não ajustado, corrigido", D: "Ambíguo, mantido como no Yahoo" };
+  el("classes").innerHTML = ["A", "B", "C", "D"].map(k => `<div class="classe${k === "B" || k === "C" ? " fix" : ""}"><b>${nf(b.classes[k] || 0)}</b><span>${nomes[k]}</span></div>`).join("");
+  el("tab-pend").innerHTML = "<thead><tr><th>Ação</th><th>Data</th><th class='n'>Yahoo</th><th class='n'>B3 (preço bruto)</th><th>Evento B3</th><th>Motivo</th></tr></thead><tbody>" +
+    b.relevantes.map(r => `<tr><td class="mono">${r.ticker}</td><td class="mono">${dataBR(String(r.data).slice(0, 10))}</td><td class="n">${sinal(r.ret_yahoo * 100)}</td>
+      <td class="n">${sinal(r.ret_b3_bruto * 100)}</td><td>${esc(r.evento_b3 || "–")}</td><td class="wrap-txt">${esc(r.motivo)}</td></tr>`).join("") + "</tbody>";
+}
+
+function ias() {
+  const temIA = D.estrategias.some(e => e.tipo === "ia");
+  const rej = D.rejeicoes || [];
+  let html = "";
+  if (!temIA) html += `<div class="vazio"><b>Nenhuma carteira de IA ainda.</b><span>Envie os prompts de <code>backtest/ai/prompts/</code> a cada modelo, salve as respostas em <code>backtest/ai_decisions/&lt;modelo&gt;/&lt;modo&gt;_anon/AAAA-MM-DD.json</code> e rode o <code>run.py</code> de novo. As carteiras aparecem aqui e em todas as seções acima.</span></div>`;
+  const V = D.variacao || [];
+  if (V.length) {
+    const info = D.info_modelos || {};
+    const modelos = [...new Set(V.map(g => g.modelo))];
+    html += `<div class="sec-head"><h3>Variação entre repetições</h3><p>O mesmo prompt foi enviado ${D.repeticoes_esperadas} vezes por data a cada IA. Jaccard: fração das ações escolhidas que se repetem entre duas tentativas. Sobreposição de pesos: quanto dos pesos coincide (100% = carteiras idênticas). Com poucas repetições, a comparação é descritiva, sem teste formal.</p></div>`;
+    html += `<div class="panel scroll"><table><thead><tr><th>IA</th><th class="n">Repetições</th><th class="n">Sharpe mediano</th><th class="n">Pior</th><th class="n">Melhor</th><th class="n">Desvio</th><th class="n">Jaccard médio</th><th class="n">Sobreposição de pesos</th><th class="n">Rejeições</th></tr></thead><tbody>` +
+      V.map(g => `<tr><td>${esc(g.grupo)}</td><td class="n">${g.n_reps}${g.n_reps < D.repeticoes_esperadas ? " ⚠" : ""}</td><td class="n">${nf(g.sharpe_com_mediana, 2)}</td><td class="n">${nf(g.sharpe_com_min, 2)}</td>
+        <td class="n">${nf(g.sharpe_com_max, 2)}</td><td class="n">${g.sharpe_com_desvio == null ? "–" : nf(g.sharpe_com_desvio, 3)}</td><td class="n">${pct(g.jaccard_medio * 100, 0)}</td>
+        <td class="n">${pct(g.sobreposicao_media * 100, 0)}</td><td class="n">${g.rejeicoes_total}</td></tr>`).join("") + "</tbody></table></div>";
+    if ((D.h4 || []).length) html += `<div class="panel scroll"><h3>H4: a IA livre varia mais que a IA + Markowitz?</h3><table style="margin-top:8px"><thead><tr><th>Modelo</th><th>Prompt</th><th class="n">Desvio do Sharpe (livre)</th><th class="n">Desvio do Sharpe (IA + Markowitz)</th><th class="n">Jaccard (livre)</th><th class="n">Jaccard (IA + Markowitz)</th><th>Resultado</th></tr></thead><tbody>` +
+      D.h4.map(h => `<tr><td>${esc(h.modelo)}</td><td>${h.var === "anon" ? "anonimizado" : "nomes reais"}</td><td class="n">${nf(h.desvio_sharpe_livre, 3)}</td><td class="n">${nf(h.desvio_sharpe_ia_markowitz, 3)}</td>
+        <td class="n">${pct(h.jaccard_livre * 100, 0)}</td><td class="n">${pct(h.jaccard_ia_markowitz * 100, 0)}</td><td><span class="pill" style="color:${h.livre_varia_mais ? css("--good") : css("--ink-3")}">${h.livre_varia_mais ? "livre varia mais (apoia H4)" : "não apoia H4"}</span></td></tr>`).join("") + "</tbody></table></div>";
+    if ((D.h5 || []).length) html += `<div class="panel scroll"><h3>H5: com os nomes reais das ações a IA se sai melhor?</h3><p class="wrap-txt" style="margin:6px 0 8px">Mesmos prompts, uma vez com códigos anônimos (A001…) e outra com os tickers reais. Se os nomes reais melhorarem o resultado, o modelo pode estar usando o que lembra do período (viés de antecipação). Sharpe com custos, mediana das repetições (pior–melhor).</p><table><thead><tr><th>Modelo</th><th>Modo</th><th class="n">Sharpe anonimizado</th><th class="n">Sharpe nomes reais</th><th class="n">Diferença (real − anon)</th><th class="n">Final anonimizado</th><th class="n">Final nomes reais</th><th>Resultado</th></tr></thead><tbody>` +
+      D.h5.map(h => `<tr><td>${esc(h.modelo)}</td><td>${h.modo === "livre" ? "IA livre" : "IA + Markowitz"}</td><td class="n">${nf(h.sharpe_anon_mediana, 2)} (${nf(h.sharpe_anon_min, 2)}–${nf(h.sharpe_anon_max, 2)})</td><td class="n">${nf(h.sharpe_real_mediana, 2)} (${nf(h.sharpe_real_min, 2)}–${nf(h.sharpe_real_max, 2)})</td>
+        <td class="n">${h.dif_sharpe_real_menos_anon > 0 ? "+" : ""}${nf(h.dif_sharpe_real_menos_anon, 2)}</td><td class="n">R$ ${nf(h.final_anon_mediana / 1e6, 2)} mi</td><td class="n">R$ ${nf(h.final_real_mediana / 1e6, 2)} mi</td>
+        <td><span class="pill" style="color:${h.real_melhor_fora_da_faixa ? css("--bad") : css("--ink-3")}">${h.real_melhor_fora_da_faixa ? "real acima de todas as anon (indício de viés)" : "dentro da variação: sem indício"}</span></td></tr>`).join("") + "</tbody></table></div>";
+    html += `<div class="panel" style="display:grid;gap:10px"><h3>Concordância das escolhas por data (Jaccard)</h3><div class="chart" style="height:260px"><canvas id="ch-conc" aria-label="Concordância por data"></canvas></div></div>`;
+    html += `<div class="panel scroll"><h3>Versão de cada modelo</h3><table style="margin-top:8px"><thead><tr><th>Modelo</th><th>Informações registradas</th></tr></thead><tbody>` +
+      modelos.map(m => `<tr><td>${esc(m)}</td><td class="wrap-txt">${info[m] ? Object.entries(info[m]).map(([k, v]) => `${esc(k)}: <b>${esc(typeof v === "string" ? v : JSON.stringify(v))}</b>`).join(" · ") : "sem info.json: registre a versão exata do modelo, a temperatura e as datas da coleta em <code>ai_decisions/" + esc(m) + "/info.json</code>"}</td></tr>`).join("") + "</tbody></table></div>";
+  }
+  if (rej.length) html += `<div class="panel scroll"><h3>Respostas rejeitadas</h3><table style="margin-top:8px"><thead><tr><th>Carteira</th><th>Data</th><th>Motivo da rejeição</th></tr></thead><tbody>` +
+    rej.map(r => `<tr><td>${esc(r.carteira)}</td><td class="mono">${dataBR(String(r.data).slice(0, 10))}</td><td class="wrap-txt">${esc(r.motivo)}</td></tr>`).join("") + "</tbody></table></div>";
+  else if (temIA) html += `<p>Nenhuma resposta rejeitada.</p>`;
+  el("ias-box").style.display = "grid"; el("ias-box").style.gap = "16px";
+  el("ias-box").innerHTML = html;
+}
+
+function concordanciaChart() {
+  if (!el("ch-conc")) return;
+  const grupos = D.estrategias.filter(e => e.tipo === "ia");
+  const cfg = { type: "line", data: { labels: D.trimestres, datasets: grupos.map(e => ({ label: e.nome,
+    data: D.trimestres.map((_, i) => { const r = D.concordancia.filter(c => c.grupo === e.nome)[i]; return r ? r.jaccard_medio * 100 : null; }),
+    borderColor: cor(e), backgroundColor: cor(e), borderWidth: 2, pointRadius: 3, tension: 0 })) }, options: base() };
+  cfg.options.plugins.legend = { display: true, position: "top", align: "start", labels: { color: css("--ink"), usePointStyle: true, boxWidth: 8 } };
+  cfg.options.scales.y.min = 0; cfg.options.scales.y.max = 100;
+  cfg.options.scales.y.ticks.callback = v => nf(v, 0) + "%";
+  cfg.options.interaction = { mode: "index", intersect: false };
+  cfg.options.plugins.tooltip.callbacks = { label: i => ` ${i.dataset.label}: ${pct(i.raw, 0)}` };
+  novo("ch-conc", cfg);
+}
+
+// ---------------------------------------------------------------- Jogo "Você × IA"
+// Mesma conta para todos: compra no fechamento da data, 0,3% de custo sobre o valor comprado,
+// ações paradas até o rebalanceamento seguinte; a parte não investida fica parada em caixa.
+const J = D.jogo;
+const jg = { r: 0, pesos: new Map(), manual: false, ordem: { col: 0, dir: 1 }, busca: "", res: null };
+const COLS_JG = { "ativo": "Código", "ret_anual_%": "Retorno 12m (%)", "vol_anual_%": "Volatilidade (%)", "sharpe": "Sharpe",
+  "max_drawdown_%": "Queda máx. (%)", "ret_ult_20d_%": "Últ. 20 dias (%)", "ret_ult_60d_%": "Últ. 60 dias (%)", "beta_mercado": "Beta" };
+const triLabel = s => `${Math.floor((+s.slice(5, 7) - 1) / 3) + 1}º tri/${s.slice(2, 4)}`;
+const rotuloIA = nome => { const [m, modo, v] = nome.split(" | ");
+  return `${m.charAt(0).toUpperCase() + m.slice(1)} – ${modo}${v === "real" ? " (nomes reais)" : ""}`; };
+const lerPlacar = () => { try { return JSON.parse(store.get("jogo_placar", "{}")) || {}; } catch { return {}; } };
+const soma = () => [...jg.pesos.values()].reduce((a, b) => a + b, 0);
+
+function jogoIniciar() {
+  if (!J || !J.rodadas || !J.rodadas.length) return;
+  ["jogo", "nav-jogo", "convite"].forEach(id => { el(id).hidden = false; });
+  el("jg-rodada").innerHTML = J.rodadas.map((r, i) => `<option value="${i}">${triLabel(r.data)} · ${dataBR(r.data)}</option>`).join("");
+  el("jg-rodada").onchange = () => jogoRodada(+el("jg-rodada").value);
+  el("jg-acaso-rodada").onclick = () => jogoRodada(Math.floor(Math.random() * J.rodadas.length));
+  el("jg-busca").oninput = () => { jg.busca = el("jg-busca").value.trim().toLowerCase(); jogoTabela(); };
+  el("jg-iguais").onclick = () => { jg.manual = false; jogoIguais(); jogoSync(); };
+  el("jg-norm").onclick = () => { jg.pesos = jogoAjustar(jg.pesos); jogoSync(); };
+  el("jg-limpar").onclick = () => { jg.pesos.clear(); jg.manual = false; jogoSync(); };
+  el("jg-sortear").onclick = () => {
+    const cods = J.rodadas[jg.r].linhas.map(l => l[0]);
+    for (let i = cods.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cods[i], cods[j]] = [cods[j], cods[i]]; }
+    const R = J.regras, n = Math.max(R.min, Math.min(R.max, 15 + Math.floor(Math.random() * 11)));
+    jg.pesos = new Map(cods.slice(0, n).map(c => [c, 0])); jg.manual = false; jogoIguais(); jogoSync();
+  };
+  el("jg-revelar").onclick = jogoRevelar;
+  el("jg-denovo").onclick = () => {
+    let k = jg.r; if (J.rodadas.length > 1) while (k === jg.r) k = Math.floor(Math.random() * J.rodadas.length);
+    jogoRodada(k); el("jogo").scrollIntoView();
+  };
+  el("jg-editar").onclick = () => { el("jg-res").hidden = true; el("jg-montar").scrollIntoView(); };
+  const tab = el("jg-tab");
+  tab.addEventListener("change", ev => {
+    const t = ev.target;
+    if (t.type === "checkbox") {
+      t.checked ? jg.pesos.set(t.dataset.cod, 0) : jg.pesos.delete(t.dataset.cod);
+      if (!jg.manual) jogoIguais();
+      jogoSync();
+    }
+  });
+  tab.addEventListener("input", ev => {
+    const t = ev.target;
+    if (t.type !== "number") return;
+    const v = parseFloat(String(t.value).replace(",", "."));
+    jg.pesos.set(t.dataset.cod, isNaN(v) ? 0 : v); jg.manual = true; jogoValidar();
+  });
+  tab.addEventListener("click", ev => {
+    const th = ev.target.closest("th[data-c]");
+    if (!th) return;
+    const c = +th.dataset.c;
+    jg.ordem = { col: c, dir: jg.ordem.col === c ? -jg.ordem.dir : (c === 0 ? 1 : -1) };
+    jogoTabela();
+  });
+  jogoPlacar();
+  jogoRodada(0);
+}
+
+function jogoRodada(i) {
+  jg.r = i; jg.pesos = new Map(); jg.manual = false; jg.busca = ""; jg.res = null;
+  el("jg-rodada").value = String(i); el("jg-busca").value = "";
+  el("jg-res").hidden = true;
+  const r = J.rodadas[i], R = J.regras;
+  el("jg-regras").innerHTML = `Compra em <b>${dataBR(r.data)}</b>, resultado medido até <b>${dataBR(r.ate)}</b> (${r.dias.length - 1} pregões). ` +
+    `Escolha entre <b>${R.min} e ${R.max}</b> das ${r.linhas.length} ações, com no máximo <b>${nf(R.peso_max * 100, 0)}%</b> em cada uma e soma de 100%. ` +
+    "Clique no título de uma coluna para ordenar. As estatísticas usam só os 12 meses anteriores, como no prompt da IA.";
+  jogoTabela();
+}
+
+function jogoTabela() {
+  const r = J.rodadas[jg.r], c = jg.ordem.col;
+  const idx = r.linhas.map((_, i) => i).filter(i => !jg.busca || r.linhas[i][0].toLowerCase().includes(jg.busca));
+  idx.sort((a, b) => { const x = r.linhas[a][c], y = r.linhas[b][c]; return (x < y ? -1 : x > y ? 1 : 0) * jg.ordem.dir; });
+  const sort = j => (j === c ? ` aria-sort="${jg.ordem.dir > 0 ? "ascending" : "descending"}"` : "");
+  el("jg-tab").innerHTML = `<thead><tr><th title="Escolher">✓</th>` +
+    r.colunas.map((k, j) => `<th class="${j ? "n" : ""}" data-c="${j}"${sort(j)} title="Ordenar">${COLS_JG[k] || esc(k)}</th>`).join("") +
+    `<th class="n">Peso (%)</th></tr></thead><tbody>` +
+    idx.map(i => { const l = r.linhas[i], cod = l[0];
+      return `<tr data-cod="${cod}"><td><input type="checkbox" data-cod="${cod}" aria-label="Escolher ${cod}"></td><td class="mono">${cod}</td>` +
+        l.slice(1).map((v, j) => `<td class="n${[0, 2, 4, 5].includes(j) && v < 0 ? " neg" : ""}">${nf(v, 2)}</td>`).join("") +
+        `<td class="n"><input type="number" data-cod="${cod}" min="0" max="100" step="0.5" aria-label="Peso de ${cod} em %"></td></tr>`; }).join("") +
+    "</tbody>";
+  jogoSync();
+}
+
+function jogoIguais() {
+  const n = jg.pesos.size;
+  for (const k of jg.pesos.keys()) jg.pesos.set(k, n ? 100 / n : 0);
+}
+
+function jogoAjustar(pesos) {               // leva a soma a 100% respeitando o teto por ação
+  const cap = J.regras.peso_max * 100, m = new Map(pesos);
+  for (let it = 0; it < 50; it++) {
+    const fixos = [...m].filter(([, w]) => w >= cap - 1e-9), livres = [...m].filter(([, w]) => w < cap - 1e-9);
+    const resto = 100 - fixos.length * cap, s = livres.reduce((a, [, w]) => a + w, 0);
+    if (s <= 0) { livres.forEach(([k]) => m.set(k, livres.length ? resto / livres.length : 0)); break; }
+    let estourou = false;
+    livres.forEach(([k, w]) => { const v = w * resto / s; if (v > cap) estourou = true; m.set(k, Math.min(v, cap)); });
+    fixos.forEach(([k]) => m.set(k, cap));
+    if (!estourou) break;
+  }
+  return m;
+}
+
+function jogoSync() {
+  el("jg-tab").querySelectorAll("tbody tr").forEach(tr => {
+    const cod = tr.dataset.cod, on = jg.pesos.has(cod);
+    tr.classList.toggle("sel", on);
+    tr.querySelector("input[type=checkbox]").checked = on;
+    const inp = tr.querySelector("input[type=number]");
+    inp.disabled = !on;
+    if (document.activeElement !== inp) inp.value = on ? String(Math.round(jg.pesos.get(cod) * 100) / 100) : "";
+  });
+  jogoValidar();
+}
+
+function jogoValidar() {
+  const R = J.regras, n = jg.pesos.size, s = soma(), erros = [];
+  if (n < R.min) erros.push(`escolha pelo menos ${R.min} ações (faltam ${R.min - n})`);
+  if (n > R.max) erros.push(`no máximo ${R.max} ações (tire ${n - R.max})`);
+  const acima = [...jg.pesos.values()].filter(w => w > R.peso_max * 100 + 1e-6).length;
+  if (acima) erros.push(`${acima} ${acima > 1 ? "ações passam" : "ação passa"} de ${nf(R.peso_max * 100, 0)}%`);
+  if ([...jg.pesos.values()].some(w => !(w > 0))) erros.push("todo peso escolhido precisa ser maior que zero");
+  if (n && Math.abs(s - 100) > R.tol * 100 + 1e-6) erros.push(`a soma precisa dar 100% (está em ${nf(s, 1)}%; use “Ajustar para 100%”)`);
+  el("jg-n").textContent = String(n);
+  el("jg-soma").textContent = nf(s, 1) + "%";
+  const msg = el("jg-msg");
+  msg.textContent = !n ? "Marque as ações na tabela ou use “Sortear ao acaso”." : erros.length ? "Falta: " + erros.join("; ") + "." : "Carteira válida. Pronto para revelar!";
+  msg.classList.toggle("erro", n > 0 && erros.length > 0);
+  el("jg-revelar").disabled = erros.length > 0;
+}
+
+function jogoCaminho(pesos, r) {            // pesos: {ticker: fração}
+  const linha = {}; r.linhas.forEach((l, i) => { linha[r.mapa[l[0]]] = i; });
+  const termos = []; let inv = 0;
+  for (const [t, w] of Object.entries(pesos)) { const i = linha[t]; if (i == null || !(w > 0)) continue; termos.push([i, w]); inv += w; }
+  return r.dias.map((_, d) => (1 - J.custo) * termos.reduce((a, [i, w]) => a + w * r.p[i][d], 0) + (1 - inv));
+}
+
+function jogoStats(v) {
+  const rets = v.slice(1).map((x, i) => x / v[i] - 1), m = rets.reduce((a, b) => a + b, 0) / (rets.length || 1);
+  const vol = Math.sqrt(rets.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(rets.length - 1, 1)) * Math.sqrt(252) * 100;
+  let pico = v[0], dd = 0; v.forEach(x => { pico = Math.max(pico, x); dd = Math.min(dd, x / pico - 1); });
+  return { ret: (v[v.length - 1] / v[0] - 1) * 100, vol, dd: dd * 100 };
+}
+
+function jogoPesosDe(e, rep, data) {
+  const arr = e.reps ? e.reps[rep] : e.carteiras, c = (arr || []).find(x => x.data === data);
+  return c ? Object.fromEntries(c.itens.map(x => [x.t, x.w])) : null;
+}
+
+function jogoRevelar() {
+  const r = J.rodadas[jg.r];
+  const meus = Object.fromEntries([...jg.pesos].map(([c, w]) => [r.mapa[c], w / soma()]));
+  const part = [{ id: "voce", nome: "Você", cor: css("--ink"), v: jogoCaminho(meus, r), voce: true }];
+  D.estrategias.forEach(e => {
+    if (e.tipo === "ia") {
+      const reps = Object.keys(e.reps).map(rep => ({ rep, p: jogoPesosDe(e, rep, r.data) })).filter(x => x.p);
+      if (!reps.length) return;
+      reps.forEach(x => { x.v = jogoCaminho(x.p, r); x.ret = x.v[x.v.length - 1]; });
+      const ord = [...reps].sort((a, b) => a.ret - b.ret), med = ord[(ord.length - 1) >> 1];
+      part.push({ id: e.id, e, nome: rotuloIA(e.nome), cor: cor(e), v: med.v, rep: med.rep, pesos: med.p, grupo: e.nome,
+                  real: e.nome.endsWith("real"), faixa: [ord[0], ord[ord.length - 1]].map(x => (x.ret - 1) * 100),
+                  banda: { min: r.dias.map((_, d) => Math.min(...reps.map(x => x.v[d]))), max: r.dias.map((_, d) => Math.max(...reps.map(x => x.v[d]))) } });
+    } else if (e.tipo === "markowitz") {
+      const p = jogoPesosDe(e, null, r.data);
+      if (p) part.push({ id: e.id, e, nome: e.nome, cor: cor(e), v: jogoCaminho(p, r), pesos: p });
+    }
+  });
+  part.push({ id: "ibov", nome: "Ibovespa", cor: css("--ref"), v: r.ibov, ref: true });
+  part.forEach(p => Object.assign(p, jogoStats(p.v)));
+  jg.res = { r, part, meus };
+
+  const voce = part[0], ias = part.filter(p => p.grupo && !p.real);
+  const venceu = ias.filter(p => voce.ret > p.ret).length;
+  el("jg-titulo-res").textContent = `Resultado de ${dataBR(r.data)} a ${dataBR(r.ate)}`;
+  el("jg-veredito").textContent = !ias.length ? `Você fez ${sinal(voce.ret)} no trimestre.` :
+    venceu === ias.length ? `Você venceu ${ias.length > 1 ? "todas as IAs" : "a IA"}! ${sinal(voce.ret)} no trimestre.` :
+    venceu ? `Você venceu ${venceu} de ${ias.length} carteiras de IA, com ${sinal(voce.ret)} no trimestre.` :
+    `Desta vez as IAs ganharam: você fez ${sinal(voce.ret)} no trimestre.`;
+  const placar = lerPlacar(); placar[r.data] = { ret: voce.ret, venceu: ias.length > 0 && venceu === ias.length };
+  store.set("jogo_placar", JSON.stringify(placar)); jogoPlacar();
+
+  const ord = [...part].sort((a, b) => b.ret - a.ret);
+  el("jg-podio").innerHTML = ord.map((p, i) => `<div class="lug${p.voce ? " voce" : ""}"><span class="pos-n">${i + 1}º lugar${p.real ? " · controle" : ""}</span>
+    <span class="quem"><span class="sw" style="background:${p.cor}"></span>${esc(p.nome)}</span>
+    <span class="ret ${p.ret >= 0 ? "pos" : "neg"}">${sinal(p.ret)}</span>
+    <span class="det">vol. ${pct(p.vol, 0)} · queda ${pct(p.dd)}${p.faixa ? ` · 5 respostas: ${sinal(p.faixa[0])} a ${sinal(p.faixa[1])}` : ""}${p.ref ? " · sem custo" : ""}</span></div>`).join("");
+
+  const anon = part.filter(p => p.grupo && !p.real);
+  const sets = anon.map(p => ({ nome: p.nome, s: new Set(Object.keys(p.pesos).filter(t => p.pesos[t] > 0)) }));
+  const meuSet = new Set(Object.keys(meus));
+  el("jg-comum").textContent = sets.map(x => { const comum = [...meuSet].filter(t => x.s.has(t)).length;
+    const uni = new Set([...meuSet, ...x.s]).size;
+    return `${x.nome}: ${comum} ações em comum com você (Jaccard ${pct(uni ? comum / uni * 100 : 0, 0)}).`; }).join(" ");
+  const linha = {}; r.linhas.forEach((l, i) => { linha[l[0]] = i; });
+  const meusOrd = [...jg.pesos].sort((a, b) => b[1] - a[1]);
+  el("jg-nomes").innerHTML = `<thead><tr><th>Código</th><th>Ação</th><th class="n">Seu peso</th><th class="n">Retorno no trimestre</th><th class="n">Contribuição</th><th>A IA também escolheu?</th></tr></thead><tbody>` +
+    meusOrd.map(([c, w]) => { const t = r.mapa[c], p = r.p[linha[c]], ret = (p[p.length - 1] - 1) * 100;
+      const quem = sets.filter(x => x.s.has(t)).map(x => x.nome.replace(/^\S+ – /, "")).join(", ");
+      return `<tr><td class="mono">${c}</td><td class="mono"><b>${esc(t)}</b></td><td class="n">${pct(w / soma() * 100)}</td>
+        <td class="n ${ret >= 0 ? "pos" : "neg"}">${sinal(ret)}</td><td class="n">${sinal(ret * w / soma(), 2)}</td><td>${quem || "–"}</td></tr>`; }).join("") + "</tbody>";
+
+  const falas = anon.map(p => {
+    const [modelo, modo] = p.grupo.split(" | "), chave = modo.includes("Markowitz") ? "markowitz" : "livre";
+    const txt = J.justificativas?.[modelo]?.[chave]?.[r.data]?.[p.rep];
+    const escolhidas = Object.entries(p.pesos).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+    return txt ? `<div style="display:grid;gap:6px"><span class="quem" style="display:flex;gap:6px;align-items:center;font-weight:600"><span class="sw" style="background:${p.cor}"></span>${esc(p.nome)} <span class="tag" style="margin-left:0">${p.rep}</span></span>
+      <blockquote class="fala">“${esc(txt)}”</blockquote>
+      <p style="font-size:0.8rem">Escolheu ${escolhidas.length} ações: <span class="mono">${escolhidas.map(esc).join(", ")}</span></p></div>` : "";
+  }).join("");
+  el("jg-falas").innerHTML = falas || "<p>Sem justificativas registradas para esta data.</p>";
+  el("jg-res").hidden = false;
+  jogoGrafico();
+  el("jg-res").scrollIntoView();
+}
+
+function jogoGrafico() {
+  if (!jg.res || el("jg-res").hidden) return;
+  const { r, part } = jg.res;
+  const ds = [];
+  part.forEach(p => { p.cor = p.voce ? css("--ink") : p.ref ? css("--ref") : cor(p.e);
+    if (p.banda) {
+      const comum = { pointRadius: 0, pointHoverRadius: 0, borderWidth: 0, faixa: true, tension: 0 };
+      ds.push({ ...comum, label: p.nome + " (pior)", data: p.banda.min.map(x => (x - 1) * 100), fill: false },
+              { ...comum, label: p.nome + " (melhor)", data: p.banda.max.map(x => (x - 1) * 100), fill: "-1", backgroundColor: alpha(p.cor, 0.12) });
+    }
+    ds.push({ label: p.nome, data: p.v.map(x => (x - 1) * 100), borderColor: p.cor, backgroundColor: p.cor,
+      borderWidth: p.voce ? 3 : p.ref ? 1.5 : 2, borderDash: p.ref ? [5, 4] : p.real ? [2, 3] : [], pointRadius: 0, pointHoverRadius: 4, tension: 0 });
+  });
+  const cfg = { type: "line", data: { labels: r.dias, datasets: ds }, options: Object.assign(base(), { interaction: { mode: "index", intersect: false } }), plugins: [crosshair] };
+  cfg.options.plugins.legend = { display: true, position: "top", align: "start",
+    labels: { color: css("--ink"), usePointStyle: true, boxWidth: 8, filter: i => !/\((pior|melhor)\)$/.test(i.text) } };
+  cfg.options.scales.x.ticks.callback = function (v) { return dataBR(this.getLabelForValue(v)).slice(0, 5); };
+  cfg.options.scales.x.ticks.maxTicksLimit = 7; cfg.options.scales.x.ticks.maxRotation = 0;
+  cfg.options.scales.y.ticks.callback = v => sinal(v, 0);
+  cfg.options.plugins.tooltip.filter = i => !i.dataset.faixa;
+  cfg.options.plugins.tooltip.itemSort = (a, b) => b.raw - a.raw;
+  cfg.options.plugins.tooltip.callbacks = { title: i => dataBR(i[0].label), label: i => ` ${i.dataset.label}: ${sinal(i.raw)}` };
+  novo("ch-jogo", cfg);
+}
+
+function jogoPlacar() {
+  const p = Object.values(lerPlacar());
+  el("jg-placar").textContent = p.length ? `${p.filter(x => x.venceu).length} vitória(s) em ${p.length} rodada(s)` : "nenhuma rodada ainda";
+}
+
+function botoesCusto() {
+  ["com", "sem"].forEach(k => el("btn-" + k).setAttribute("aria-pressed", String(custo === k)));
+}
+["com", "sem"].forEach(k => el("btn-" + k).onclick = () => { custo = k; store.set("custo", k); botoesCusto(); resumo(); linhasTempo(); trimestres(); });
+
+function graficos() {
+  if (window.Chart) {
+    Chart.defaults.font.family = "IBM Plex Sans, system-ui, sans-serif";
+    Chart.defaults.color = css("--ink-2");
+  }
+  linhasTempo(); trimestres(); carteira(); heatmap(); fronteira(); concordanciaChart(); jogoGrafico();
+}
+
+cabecalho(); botoesCusto(); resumo(); controlesCarteira(); dados(); ias(); jogoIniciar(); graficos();
+if (!window.Chart) document.querySelectorAll(".chart").forEach(c => { c.style.height = "auto";
+  c.innerHTML = "<p>Os gráficos precisam de internet para carregar a biblioteca Chart.js. As tabelas continuam disponíveis.</p>"; });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { resumo(); graficos(); });
+new MutationObserver(() => { resumo(); graficos(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9103,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "80981ba9-bb0d-41ae-9a3a-0cc75ac30918",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9410,
+ "tokens_saida": 594,
+ "custo_equivalente_usd": 0.0835103,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.71,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-10-01",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:23:53",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"CEBR6\",\"peso\":0.07},{\"ativo\":\"LAVV3\",\"peso\":0.07},{\"ativo\":\"BMOB3\",\"peso\":0.05},{\"ativo\":\"PINE4\",\"peso\":0.05},{\"ativo\":\"MELK3\",\"peso\":0.05},{\"ativo\":\"UNIP6\",\"peso\":0.05},{\"ativo\":\"CSMG3\",\"peso\":0.06},{\"ativo\":\"SBSP3\",\"peso\":0.07},{\"ativo\":\"CLSC4\",\"peso\":0.07},{\"ativo\":\"PSSA3\",\"peso\":0.05},{\"ativo\":\"ITUB3\",\"peso\":0.07},{\"ativo\":\"CPLE3\",\"peso\":0.06},{\"ativo\":\"RDOR3\",\"peso\":0.05},{\"ativo\":\"BPAC11\",\"peso\":0.05},{\"ativo\":\"TFCO4\",\"peso\":0.04},{\"ativo\":\"DIRR3\",\"peso\":0.03},{\"ativo\":\"TIMS3\",\"peso\":0.04},{\"ativo\":\"VIVT3\",\"peso\":0.03},{\"ativo\":\"COGN3\",\"peso\":0.02},{\"ativo\":\"TAEE4\",\"peso\":0.02}],\"justificativa\":\"A carteira prioriza ações com Sharpe elevado, momentum positivo em 60 dias e drawdown contido. Os pesos são maiores em nomes de menor volatilidade e beta, e menores nos mais voláteis. São 20 ativos com perfis de beta variados para reduzir o risco específico; retornos passados não garantem resultados futuros.\"}"
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9501,
+   "tokens_saida": 23
+  }
+ },
+ "id_resposta": "ed6fbaa3-11ee-4f95-b432-321799c2502c",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9805,
+ "tokens_saida": 590,
+ "custo_equivalente_usd": 0.08663060000000002,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.88,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-07-03",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:21:38",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"BEES3\",\"peso\":0.09},{\"ativo\":\"RADL3\",\"peso\":0.07},{\"ativo\":\"CXSE3\",\"peso\":0.07},{\"ativo\":\"PSSA3\",\"peso\":0.07},{\"ativo\":\"BRSR6\",\"peso\":0.06},{\"ativo\":\"POMO4\",\"peso\":0.06},{\"ativo\":\"LEVE3\",\"peso\":0.06},{\"ativo\":\"CSMG3\",\"peso\":0.06},{\"ativo\":\"BBAS3\",\"peso\":0.05},{\"ativo\":\"GGBR3\",\"peso\":0.05},{\"ativo\":\"EQTL3\",\"peso\":0.05},{\"ativo\":\"ITUB3\",\"peso\":0.05},{\"ativo\":\"PLPL3\",\"peso\":0.04},{\"ativo\":\"CURY3\",\"peso\":0.04},{\"ativo\":\"SHUL4\",\"peso\":0.04},{\"ativo\":\"WEGE3\",\"peso\":0.04},{\"ativo\":\"PRIO3\",\"peso\":0.03},{\"ativo\":\"TGMA3\",\"peso\":0.03},{\"ativo\":\"VULC3\",\"peso\":0.02},{\"ativo\":\"CMIG4\",\"peso\":0.02}],\"justificativa\":\"Seleção de ações com Sharpe elevado, drawdown contido e, em geral, momentum positivo em 60 dias. Pesos maiores vão para ativos de menor volatilidade e beta, e menores para os mais voláteis. A carteira tem 20 nomes para diluir risco específico, mas retornos passados não garantem resultados futuros.\"}"
+}

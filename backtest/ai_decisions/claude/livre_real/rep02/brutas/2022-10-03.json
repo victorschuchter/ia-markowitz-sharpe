@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 10043,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "c3a9cd08-8ea2-439c-89c7-c3fdccb48fc3",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10350,
+ "tokens_saida": 624,
+ "custo_equivalente_usd": 0.09172530000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.95,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-10-03",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:20:57",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"KEPL3\",\"peso\":0.07},{\"ativo\":\"HYPE3\",\"peso\":0.07},{\"ativo\":\"CMIG3\",\"peso\":0.06},{\"ativo\":\"BBSE3\",\"peso\":0.06},{\"ativo\":\"CPFE3\",\"peso\":0.06},{\"ativo\":\"ABCB4\",\"peso\":0.06},{\"ativo\":\"PETR3\",\"peso\":0.06},{\"ativo\":\"LAND3\",\"peso\":0.06},{\"ativo\":\"UNIP6\",\"peso\":0.05},{\"ativo\":\"BBAS3\",\"peso\":0.05},{\"ativo\":\"ORVR3\",\"peso\":0.05},{\"ativo\":\"SBSP3\",\"peso\":0.05},{\"ativo\":\"ITUB4\",\"peso\":0.05},{\"ativo\":\"TAEE11\",\"peso\":0.05},{\"ativo\":\"MILS3\",\"peso\":0.04},{\"ativo\":\"CURY3\",\"peso\":0.04},{\"ativo\":\"MDIA3\",\"peso\":0.04},{\"ativo\":\"AALR3\",\"peso\":0.03},{\"ativo\":\"RANI3\",\"peso\":0.03},{\"ativo\":\"EQTL3\",\"peso\":0.02}],\"justificativa\":\"Seleção de ações com Sharpe elevado e, em sua maioria, tendência positiva em 60 dias, priorizando volatilidade e drawdown moderados. Os pesos são maiores em nomes de melhor relação risco-retorno e menores nos mais voláteis, com limite de 7% por ação. A carteira combina ativos de beta baixo com alguns de maior momentum para diversificar, embora retornos passados não garantam resultados futuros.\"}"
+}

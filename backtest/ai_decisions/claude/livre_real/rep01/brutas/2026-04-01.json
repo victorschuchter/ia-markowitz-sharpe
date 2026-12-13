@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8951,
+   "tokens_saida": 26
+  }
+ },
+ "id_resposta": "235523e1-23df-47ba-ba9e-0b27e793b838",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9258,
+ "tokens_saida": 587,
+ "custo_equivalente_usd": 0.0821411,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.86,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2026-04-01",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T21:24:10",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"CSMG3\",\"peso\":0.09},{\"ativo\":\"CLSC4\",\"peso\":0.09},{\"ativo\":\"FIQE3\",\"peso\":0.06},{\"ativo\":\"CEBR3\",\"peso\":0.06},{\"ativo\":\"VIVT3\",\"peso\":0.07},{\"ativo\":\"TIMS3\",\"peso\":0.06},{\"ativo\":\"ITUB3\",\"peso\":0.07},{\"ativo\":\"CPLE3\",\"peso\":0.07},{\"ativo\":\"PINE4\",\"peso\":0.04},{\"ativo\":\"ENEV3\",\"peso\":0.05},{\"ativo\":\"BRSR3\",\"peso\":0.05},{\"ativo\":\"SBSP3\",\"peso\":0.05},{\"ativo\":\"PRIO3\",\"peso\":0.04},{\"ativo\":\"PETR4\",\"peso\":0.04},{\"ativo\":\"VALE3\",\"peso\":0.04},{\"ativo\":\"MTSA4\",\"peso\":0.03},{\"ativo\":\"JHSF3\",\"peso\":0.03},{\"ativo\":\"TECN3\",\"peso\":0.03},{\"ativo\":\"UGPA3\",\"peso\":0.03}],\"justificativa\":\"Seleção de ações com Sharpe elevado, drawdown contido e momentum positivo em 60 dias, com pesos maiores nas de menor volatilidade. A carteira tem 19 ativos e beta médio abaixo de 1, combinando papéis de betas distintos para diversificar. Retornos passados não garantem resultados futuros, e as correlações entre os ativos não constam dos dados.\"}"
+}

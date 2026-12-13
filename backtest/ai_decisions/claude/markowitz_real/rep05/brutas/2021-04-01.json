@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8220,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "d1f5ed92-9984-4458-a680-61369bc15f8b",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8469,
+ "tokens_saida": 399,
+ "custo_equivalente_usd": 0.07243859999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.89,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-04-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:25:14",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"FRAS3\",\"CRPG5\",\"TASA3\",\"LWSA3\",\"CSNA3\",\"GOAU3\",\"UNIP6\",\"UNIP3\",\"FESA4\",\"VALE3\",\"ROMI3\",\"TAEE11\",\"BRAP4\",\"GGBR3\",\"PRIO3\",\"BPAC11\",\"SLCE3\",\"WEGE3\",\"MTSA4\",\"SMTO3\",\"KEPL3\",\"ENEV3\",\"PTBL3\",\"KLBN11\",\"BMEB4\",\"PCAR3\",\"ALUP4\",\"AGRO3\"],\"justificativa\":\"Priorizei ações com Sharpe elevado, drawdown contido e tendência recente majoritariamente positiva. Incluí nomes de beta baixo (TAEE11, UNIP3, SLCE3, KLBN11, KEPL3, AGRO3, BMEB4) para diversificar e reduzir a volatilidade na otimização de Markowitz. Evitei ativos com volatilidade extrema e limitei classes duplicadas da mesma empresa.\"}"
+}

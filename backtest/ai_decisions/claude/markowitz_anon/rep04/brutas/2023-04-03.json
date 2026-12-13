@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9169,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "874af74b-3ef5-49ad-b6c1-8b1779cc2b47",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9419,
+ "tokens_saida": 312,
+ "custo_equivalente_usd": 0.07839349999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 3.98,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-04-03",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T17:06:48",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A006\",\"A031\",\"A070\",\"A090\",\"A091\",\"A155\",\"A123\",\"A107\",\"A208\",\"A017\",\"A056\",\"A133\",\"A138\",\"A128\",\"A190\",\"A176\",\"A109\",\"A203\",\"A082\",\"A008\"],\"justificativa\":\"Seleção das ações com maior Sharpe anualizado, priorizando drawdown moderado e momentum de 20 e 60 dias majoritariamente positivo. Combina nomes de baixo beta e baixa volatilidade (A006, A031, A070, A090, A208) com líderes de retorno (A091, A155, A107, A017), para favorecer a diversificação na otimização de Markowitz. Retornos passados não garantem desempenho futuro, e as correlações entre pares não estavam disponíveis na tabela.\"}"
+}

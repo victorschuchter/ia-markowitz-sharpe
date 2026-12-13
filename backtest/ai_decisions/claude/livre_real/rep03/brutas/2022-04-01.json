@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9396,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "6f4c00dd-afc4-478f-a432-822b98753012",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9703,
+ "tokens_saida": 621,
+ "custo_equivalente_usd": 0.0864246,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.9,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-04-01",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:20:31",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"TAEE3\",\"peso\":0.09},{\"ativo\":\"VIVT3\",\"peso\":0.09},{\"ativo\":\"CMIG4\",\"peso\":0.08},{\"ativo\":\"PETR3\",\"peso\":0.07},{\"ativo\":\"UNIP3\",\"peso\":0.06},{\"ativo\":\"KEPL3\",\"peso\":0.05},{\"ativo\":\"SMTO3\",\"peso\":0.06},{\"ativo\":\"LOGN3\",\"peso\":0.04},{\"ativo\":\"EQPA3\",\"peso\":0.05},{\"ativo\":\"BRAP3\",\"peso\":0.05},{\"ativo\":\"CPFE3\",\"peso\":0.06},{\"ativo\":\"INTB3\",\"peso\":0.03},{\"ativo\":\"BBAS3\",\"peso\":0.05},{\"ativo\":\"HYPE3\",\"peso\":0.04},{\"ativo\":\"ORVR3\",\"peso\":0.03},{\"ativo\":\"BMEB4\",\"peso\":0.04},{\"ativo\":\"CGRA4\",\"peso\":0.03},{\"ativo\":\"ABCB4\",\"peso\":0.03},{\"ativo\":\"BEEF3\",\"peso\":0.02},{\"ativo\":\"AGRO3\",\"peso\":0.03}],\"justificativa\":\"Carteira diversificada em 20 ações com Sharpe elevado, priorizando baixa volatilidade, beta reduzido e drawdowns contidos. Os pesos maiores vão para ativos defensivos e os menores para os mais voláteis, com momentum de 20 e 60 dias como critério complementar. Evitou-se concentrar em classes diferentes da mesma empresa; retornos passados não garantem resultados futuros.\"}"
+}

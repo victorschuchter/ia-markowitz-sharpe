@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9351,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "5e48e4c7-fed4-452f-97e3-72c543519567",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9599,
+ "tokens_saida": 434,
+ "custo_equivalente_usd": 0.08229170000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.86,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-01-02",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:27:24",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"POMO4\",\"BEES3\",\"CEBR6\",\"UGPA3\",\"BAZA3\",\"CXSE3\",\"SAPR11\",\"PETR4\",\"FRAS3\",\"BBAS3\",\"JSLG3\",\"VLID3\",\"CMIN3\",\"TIMS3\",\"PINE4\",\"MDNE3\",\"PLPL3\",\"LAVV3\",\"RAPT3\",\"VIVT3\",\"EUCA4\",\"GGPS3\",\"TEND3\",\"ECOR3\",\"PFRM3\"],\"justificativa\":\"Foram priorizadas ações com Sharpe alto (em geral acima de 1,4), drawdown contido e retornos recentes de 20 e 60 dias majoritariamente positivos. A seleção combina nomes de beta baixo (BAZA3, CEBR6, BEES3, CXSE3, SAPR11, TIMS3, PETR4) com nomes de maior retorno e beta (PLPL3, TEND3, MDNE3, JSLG3), buscando diversificação para o otimizador. Evitou-se duplicar classes da mesma empresa; as estatísticas são passadas e não garantem desempenho futuro.\"}"
+}

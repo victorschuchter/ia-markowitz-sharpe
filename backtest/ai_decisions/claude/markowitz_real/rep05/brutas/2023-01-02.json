@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 10047,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "15af9cf0-b92b-4dc2-ac25-e1302838b362",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10297,
+ "tokens_saida": 393,
+ "custo_equivalente_usd": 0.08712529999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.5,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-01-02",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:26:37",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"BBSE3\",\"HYPE3\",\"AALR3\",\"RECV3\",\"PRIO3\",\"LOGN3\",\"CURY3\",\"MILS3\",\"KEPL3\",\"ASAI3\",\"SBSP3\",\"CMIG4\",\"CPFE3\",\"LAND3\",\"BEES4\",\"ALUP11\",\"BRAP4\",\"CPLE3\",\"TUPY3\",\"EQTL3\",\"GOAU3\",\"AGRO3\",\"VULC3\",\"TGMA3\"],\"justificativa\":\"Selecionei ações com Sharpe elevado em 12 meses e, em geral, drawdown moderado e tendência recente estável ou positiva. Incluí nomes de beta baixo (BBSE3, AALR3, LAND3, BEES4, ALUP11, BRAP4) para reduzir a volatilidade da carteira e favorecer a diversificação. Evitei classes duplicadas da mesma empresa e ações com Sharpe negativo, deixando à otimização o ajuste dos pesos até o teto de 10%.\"}"
+}

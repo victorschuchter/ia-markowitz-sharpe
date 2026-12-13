@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9011,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "73216b8a-4e7b-439a-9e55-2ee679cc7251",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9258,
+ "tokens_saida": 321,
+ "custo_equivalente_usd": 0.0772697,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.28,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-10-01",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T17:07:46",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A064\",\"A069\",\"A042\",\"A004\",\"A016\",\"A167\",\"A029\",\"A047\",\"A109\",\"A075\",\"A149\",\"A018\",\"A110\",\"A153\",\"A013\",\"A142\",\"A034\",\"A083\",\"A012\",\"A114\",\"A199\",\"A161\",\"A181\",\"A028\",\"A162\"],\"justificativa\":\"Selecionei ações com Sharpe elevado (cerca de 0,8 ou mais), priorizando retornos de 60 dias positivos e drawdowns moderados. Combinei papéis de baixa volatilidade e beta baixo com alguns de maior retorno, para dar diversificação à otimização de Markowitz com teto de 10%. Evitei casos extremos como A150 e A035, cujo Sharpe depende de saltos recentes ou vem com volatilidade e drawdown muito altos.\"}"
+}

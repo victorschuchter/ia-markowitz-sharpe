@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 10043,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "582a86ac-5c2b-4101-b257-697a4564e596",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10348,
+ "tokens_saida": 576,
+ "custo_equivalente_usd": 0.0907493,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.69,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-10-03",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T21:20:53",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"KEPL3\",\"peso\":0.07},{\"ativo\":\"HYPE3\",\"peso\":0.07},{\"ativo\":\"CMIG3\",\"peso\":0.06},{\"ativo\":\"ABCB4\",\"peso\":0.07},{\"ativo\":\"LAND3\",\"peso\":0.07},{\"ativo\":\"PETR3\",\"peso\":0.06},{\"ativo\":\"UNIP6\",\"peso\":0.05},{\"ativo\":\"BBSE3\",\"peso\":0.06},{\"ativo\":\"CPFE3\",\"peso\":0.06},{\"ativo\":\"BBAS3\",\"peso\":0.05},{\"ativo\":\"LOGN3\",\"peso\":0.03},{\"ativo\":\"MILS3\",\"peso\":0.04},{\"ativo\":\"CURY3\",\"peso\":0.04},{\"ativo\":\"ORVR3\",\"peso\":0.05},{\"ativo\":\"SBSP3\",\"peso\":0.06},{\"ativo\":\"TAEE11\",\"peso\":0.05},{\"ativo\":\"ITUB4\",\"peso\":0.05},{\"ativo\":\"MDIA3\",\"peso\":0.03},{\"ativo\":\"AALR3\",\"peso\":0.03}],\"justificativa\":\"Seleção de ações com Sharpe elevado e tendência majoritariamente positiva em 60 dias, usando apenas os dados da tabela. Pesos maiores para ativos de menor volatilidade e drawdown, e menores para os mais voláteis. Diversificação em 19 nomes, com beta médio abaixo do mercado, para reduzir o risco específico.\"}"
+}

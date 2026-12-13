@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8345,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "a94849bf-4de9-4331-a0df-b9b55c07ed6e",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8595,
+ "tokens_saida": 420,
+ "custo_equivalente_usd": 0.07387909999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.84,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-07-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:25:28",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"UNIP3\",\"CRPG5\",\"UNIP6\",\"FRAS3\",\"MTSA4\",\"CSNA3\",\"BRAP4\",\"VALE3\",\"SLCE3\",\"TASA3\",\"PTBL3\",\"BRKM3\",\"GOAU3\",\"FESA4\",\"TAEE11\",\"SHUL4\",\"KEPL3\",\"KLBN3\",\"BMEB4\",\"ALUP4\",\"WHRL4\",\"LEVE3\",\"VULC3\",\"SMTO3\",\"AGRO3\"],\"justificativa\":\"Seleção focada em ações com Sharpe elevado, drawdown contido e beta baixo ou moderado, favorecendo a otimização de máximo Sharpe. Foram incluídos ativos de menor volatilidade ou baixo beta (TAEE11, ALUP4, WHRL4, KLBN3, BMEB4, AGRO3) para diversificar e reduzir o risco. Evitaram-se papéis com volatilidade extrema e classes quase redundantes da mesma empresa, com exceção de UNIP3/UNIP6, cujos betas são bem distintos.\"}"
+}

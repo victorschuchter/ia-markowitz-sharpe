@@ -1,0 +1,16 @@
+# Arquivos do COTAHIST da B3 (475 MB; refazer com: cd backtest && python b3_cotahist.py)
+backtest/data/b3/
+backtest/data/estimativas/
+
+# Pré-artigo fica fora do repositório
+Pré-artigo*.docx
+
+# Mapa anônimo antigo (substituído por ai/mapas_anonimos.json)
+backtest/ai/mapa_anonimo.json
+
+# Python e temporários
+__pycache__/
+*.pyc
+.pytest_cache/
+~$*
+.env

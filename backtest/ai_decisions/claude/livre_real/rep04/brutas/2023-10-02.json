@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9705,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "322f6651-c644-4800-914e-cc6ad73c024a",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10011,
+ "tokens_saida": 561,
+ "custo_equivalente_usd": 0.08771949999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.53,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-10-02",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T21:21:59",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"BEES3\",\"peso\":0.08},{\"ativo\":\"RANI3\",\"peso\":0.08},{\"ativo\":\"SHUL4\",\"peso\":0.07},{\"ativo\":\"POMO4\",\"peso\":0.07},{\"ativo\":\"LEVE3\",\"peso\":0.07},{\"ativo\":\"CEBR6\",\"peso\":0.07},{\"ativo\":\"KLBN11\",\"peso\":0.07},{\"ativo\":\"CXSE3\",\"peso\":0.06},{\"ativo\":\"TIMS3\",\"peso\":0.06},{\"ativo\":\"PINE4\",\"peso\":0.05},{\"ativo\":\"PRIO3\",\"peso\":0.05},{\"ativo\":\"SAPR11\",\"peso\":0.05},{\"ativo\":\"CMIN3\",\"peso\":0.04},{\"ativo\":\"VLID3\",\"peso\":0.04},{\"ativo\":\"UGPA3\",\"peso\":0.04},{\"ativo\":\"OPCT3\",\"peso\":0.03},{\"ativo\":\"CRPG5\",\"peso\":0.03},{\"ativo\":\"TGMA3\",\"peso\":0.04}],\"justificativa\":\"Seleção de ações com Sharpe elevado, momentum de 60 dias majoritariamente positivo e drawdown moderado. Pesos maiores vão para ativos de menor volatilidade e beta, e menores para os mais voláteis. A carteira de 18 ações evita classes duplicadas da mesma empresa para diversificar; retornos passados não garantem resultados futuros.\"}"
+}

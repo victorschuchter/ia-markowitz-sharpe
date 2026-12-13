@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9321,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "72a01e80-fde0-4577-93f2-1090bf723875",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9568,
+ "tokens_saida": 386,
+ "custo_equivalente_usd": 0.08108069999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.45,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2026-07-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:29:18",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"CSMG3\",\"JHSF3\",\"TPIS3\",\"ENEV3\",\"CBAV3\",\"WEST3\",\"LOGG3\",\"BRSR3\",\"VALE3\",\"CLSC4\",\"ITUB3\",\"MILS3\",\"BMGB4\",\"CXSE3\",\"BBSE3\",\"BEES3\",\"CEBR6\",\"BRAP4\",\"ORVR3\",\"OPCT3\",\"USIM5\",\"ITSA3\",\"BPAC5\",\"BMKS3\",\"TEND3\"],\"justificativa\":\"Seleção de ações com Sharpe elevado em 12 meses e, em sua maioria, drawdown contido e retorno recente estável ou positivo. Foram incluídos ativos de beta baixo (BEES3, CEBR6, BMKS3, CLSC4, BBSE3) para reduzir a volatilidade e favorecer a diversificação na otimização. Evitaram-se papéis com Sharpe negativo e limitou-se a duplicidade de classes da mesma empresa.\"}"
+}

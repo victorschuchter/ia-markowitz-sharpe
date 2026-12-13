@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8095,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "23ba34e8-325b-4bd4-a0b4-9c3a367b8c70",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8401,
+ "tokens_saida": 586,
+ "custo_equivalente_usd": 0.07517650000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 6.45,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-01-04",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:19:14",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"WEGE3\",\"peso\":0.09},{\"ativo\":\"VALE3\",\"peso\":0.08},{\"ativo\":\"FRAS3\",\"peso\":0.07},{\"ativo\":\"TAEE11\",\"peso\":0.09},{\"ativo\":\"BRAP4\",\"peso\":0.04},{\"ativo\":\"TASA3\",\"peso\":0.05},{\"ativo\":\"SUZB3\",\"peso\":0.07},{\"ativo\":\"UNIP3\",\"peso\":0.06},{\"ativo\":\"CRPG5\",\"peso\":0.06},{\"ativo\":\"MGLU3\",\"peso\":0.05},{\"ativo\":\"KLBN4\",\"peso\":0.05},{\"ativo\":\"AGRO3\",\"peso\":0.06},{\"ativo\":\"CAML3\",\"peso\":0.05},{\"ativo\":\"KEPL3\",\"peso\":0.05},{\"ativo\":\"B3SA3\",\"peso\":0.04},{\"ativo\":\"ENEV3\",\"peso\":0.04},{\"ativo\":\"CSNA3\",\"peso\":0.03},{\"ativo\":\"ENGI3\",\"peso\":0.02}],\"justificativa\":\"Seleção de ações com Sharpe elevado e, em sua maioria, momentum positivo em 60 dias, evitando volatilidades extremas. Os pesos maiores vão para ativos com melhor relação retorno/risco ou baixa volatilidade e beta, como WEGE3, TAEE11 e VALE3. São 18 ações para diluir o risco específico, com posições menores nas mais voláteis, como CSNA3 e TASA3.\"}"
+}

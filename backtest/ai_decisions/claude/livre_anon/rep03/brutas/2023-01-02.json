@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9430,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "0c1d0472-0a5f-4071-b022-eb27606c25f9",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9735,
+ "tokens_saida": 572,
+ "custo_equivalente_usd": 0.085702,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.65,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-01-02",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T17:01:37",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A047\",\"peso\":0.1},{\"ativo\":\"A069\",\"peso\":0.08},{\"ativo\":\"A126\",\"peso\":0.08},{\"ativo\":\"A073\",\"peso\":0.08},{\"ativo\":\"A094\",\"peso\":0.07},{\"ativo\":\"A027\",\"peso\":0.05},{\"ativo\":\"A180\",\"peso\":0.04},{\"ativo\":\"A109\",\"peso\":0.05},{\"ativo\":\"A136\",\"peso\":0.05},{\"ativo\":\"A201\",\"peso\":0.05},{\"ativo\":\"A224\",\"peso\":0.05},{\"ativo\":\"A009\",\"peso\":0.05},{\"ativo\":\"A156\",\"peso\":0.05},{\"ativo\":\"A090\",\"peso\":0.04},{\"ativo\":\"A202\",\"peso\":0.04},{\"ativo\":\"A029\",\"peso\":0.03},{\"ativo\":\"A157\",\"peso\":0.03},{\"ativo\":\"A145\",\"peso\":0.02},{\"ativo\":\"A115\",\"peso\":0.02},{\"ativo\":\"A100\",\"peso\":0.02}],\"justificativa\":\"A carteira prioriza ações com Sharpe elevado, volatilidade e drawdown moderados e momento de 60 dias em geral positivo ou estável. Os maiores pesos vão para ativos de baixo beta e baixa volatilidade (A047, A069, A126, A073), com posições menores nos mais voláteis. A diversificação em 20 ações reduz o risco específico e o erro de estimação, já que retornos passados não garantem resultados futuros.\"}"
+}

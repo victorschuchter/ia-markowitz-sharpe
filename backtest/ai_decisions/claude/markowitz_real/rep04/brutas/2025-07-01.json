@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9340,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "aff7a793-5ed2-414f-be21-eb96b3314f46",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9589,
+ "tokens_saida": 410,
+ "custo_equivalente_usd": 0.0817306,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.57,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-07-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T21:28:29",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"PSSA3\",\"CLSC4\",\"SBSP3\",\"DIRR3\",\"TEND3\",\"PFRM3\",\"BMOB3\",\"LAVV3\",\"TGMA3\",\"ITUB3\",\"CPLE3\",\"SAPR11\",\"SAPR3\",\"PINE4\",\"VULC3\",\"TIMS3\",\"VIVT3\",\"FRAS3\",\"MDNE3\",\"CSMG3\",\"BBDC4\",\"VLID3\",\"LREN3\",\"WHRL4\",\"CEAB3\"],\"justificativa\":\"Seleção de ações com Sharpe elevado, drawdown em geral contido e momentum de 20 e 60 dias majoritariamente positivo. Combina nomes defensivos de beta baixo (PSSA3, CLSC4, SAPR11, CSMG3, WHRL4, VIVT3) com nomes de maior retorno (TEND3, MDNE3, CEAB3, LREN3) para diversificar a otimização. Foram evitados ativos com volatilidade extrema ou retorno concentrado em poucos eventos, como AMBP3.\"}"
+}

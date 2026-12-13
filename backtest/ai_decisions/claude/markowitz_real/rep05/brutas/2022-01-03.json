@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9116,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "7d0c7d73-0573-45df-93fb-dd351a214ac7",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9365,
+ "tokens_saida": 401,
+ "custo_equivalente_usd": 0.07973620000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.48,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-01-03",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:25:51",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"UNIP3\",\"UNIP6\",\"BRKM5\",\"FESA4\",\"EQPA3\",\"BMEB4\",\"SLCE3\",\"CMIG3\",\"TAEE11\",\"TAEE4\",\"KEPL3\",\"CLSC4\",\"FRAS3\",\"TASA4\",\"EALT4\",\"HAGA3\",\"SMTO3\",\"VIVT3\",\"GOAU3\",\"AGRO3\",\"BRAP4\",\"LOGN3\",\"MTSA4\",\"PETR3\"],\"justificativa\":\"Seleção de ações com Sharpe elevado no período, priorizando volatilidade e drawdown moderados e tendência recente de 20 e 60 dias majoritariamente positiva. Foram incluídos ativos de beta baixo (TAEE11, TAEE4, VIVT3, BMEB4, MTSA4) para reduzir o risco e favorecer a diversificação na otimização de Markowitz. Evitaram-se papéis com volatilidade extrema ou forte reversão recente, cujos retornos passados são menos confiáveis.\"}"
+}

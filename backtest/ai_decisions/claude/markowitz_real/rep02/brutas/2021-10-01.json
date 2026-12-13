@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8917,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "86791052-97ca-423a-b1dd-0a40f9bd2dd4",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9165,
+ "tokens_saida": 431,
+ "custo_equivalente_usd": 0.0787173,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.72,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-10-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:25:32",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"UNIP3\",\"FRAS3\",\"CRPG5\",\"FESA4\",\"UNIP6\",\"BRKM3\",\"PRIO3\",\"CMIG3\",\"CMIG4\",\"LEVE3\",\"TAEE3\",\"TAEE11\",\"SMTO3\",\"CGRA4\",\"SLCE3\",\"SIMH3\",\"VULC3\",\"RAPT3\",\"AGRO3\",\"WHRL4\",\"PGMN3\",\"MTSA4\",\"TASA3\",\"GOAU3\",\"FHER3\",\"CPLE3\"],\"justificativa\":\"Seleção de ações com Sharpe elevado em 245 pregões, priorizando volatilidade e drawdown moderados e tendência recente de 20 e 60 dias positiva ou pouco deteriorada. Foram incluídos ativos de beta baixo (TAEE3, TAEE11, WHRL4, MTSA4, AGRO3) para reduzir o risco e dar diversificação à otimização de Markowitz. Evitaram-se, em geral, papéis de volatilidade extrema ou com forte queda recente, pois seus retornos históricos tendem a ser menos confiáveis.\"}"
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9165,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "031f991a-7e75-4de9-a590-8e34d286b084",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9471,
+ "tokens_saida": 608,
+ "custo_equivalente_usd": 0.0842855,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.86,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2026-10-01",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:24:43",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"CLSC4\",\"peso\":0.1},{\"ativo\":\"CBAV3\",\"peso\":0.08},{\"ativo\":\"PETR4\",\"peso\":0.09},{\"ativo\":\"UGPA3\",\"peso\":0.08},{\"ativo\":\"ITUB3\",\"peso\":0.08},{\"ativo\":\"FLRY3\",\"peso\":0.05},{\"ativo\":\"ITSA3\",\"peso\":0.05},{\"ativo\":\"BRSR3\",\"peso\":0.05},{\"ativo\":\"CXSE3\",\"peso\":0.05},{\"ativo\":\"ENEV3\",\"peso\":0.05},{\"ativo\":\"BMGB4\",\"peso\":0.04},{\"ativo\":\"GOAU4\",\"peso\":0.04},{\"ativo\":\"TECN3\",\"peso\":0.04},{\"ativo\":\"MILS3\",\"peso\":0.04},{\"ativo\":\"BEES4\",\"peso\":0.04},{\"ativo\":\"CPLE3\",\"peso\":0.03},{\"ativo\":\"JHSF3\",\"peso\":0.03},{\"ativo\":\"WEGE3\",\"peso\":0.03},{\"ativo\":\"TPIS3\",\"peso\":0.03}],\"justificativa\":\"Carteira de 19 ações com Sharpe elevado, volatilidade e drawdown em geral moderados e momento recente majoritariamente positivo. Os pesos maiores vão para ativos com melhor retorno ajustado ao risco e beta baixo (CLSC4, PETR4, CBAV3), e os menores para os mais voláteis. A diversificação busca reduzir o risco específico, lembrando que desempenho passado não garante retorno futuro.\"}"
+}

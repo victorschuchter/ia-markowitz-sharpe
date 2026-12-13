@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 10067,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "f5de3622-3412-4452-b783-0c2d0b236f54",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10373,
+ "tokens_saida": 597,
+ "custo_equivalente_usd": 0.09137169999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.88,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-01-02",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:21:19",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"BBSE3\",\"peso\":0.1},{\"ativo\":\"HYPE3\",\"peso\":0.08},{\"ativo\":\"AALR3\",\"peso\":0.07},{\"ativo\":\"ASAI3\",\"peso\":0.07},{\"ativo\":\"RECV3\",\"peso\":0.06},{\"ativo\":\"PRIO3\",\"peso\":0.06},{\"ativo\":\"LOGN3\",\"peso\":0.06},{\"ativo\":\"BEES4\",\"peso\":0.07},{\"ativo\":\"LAND3\",\"peso\":0.07},{\"ativo\":\"ALUP11\",\"peso\":0.06},{\"ativo\":\"CPFE3\",\"peso\":0.05},{\"ativo\":\"SBSP3\",\"peso\":0.05},{\"ativo\":\"BRAP4\",\"peso\":0.05},{\"ativo\":\"KEPL3\",\"peso\":0.04},{\"ativo\":\"CURY3\",\"peso\":0.03},{\"ativo\":\"GOAU3\",\"peso\":0.04},{\"ativo\":\"CMIG4\",\"peso\":0.04}],\"justificativa\":\"A carteira prioriza ações com Sharpe elevado, drawdown contido e retorno recente resiliente, com maior peso nas de menor volatilidade. Nomes de beta baixo (BBSE3, LAND3, BEES4, AALR3) reduzem o risco frente ao mercado, enquanto RECV3, PRIO3, BRAP4 e GOAU3 adicionam momentum de 60 dias. São 17 ativos com peso máximo de 10% para limitar o risco específico; retornos passados não garantem resultados futuros.\"}"
+}

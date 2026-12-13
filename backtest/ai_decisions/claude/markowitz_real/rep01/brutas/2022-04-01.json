@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9376,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "39d26af0-d499-45e3-8a33-ae0894f919ec",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9625,
+ "tokens_saida": 392,
+ "custo_equivalente_usd": 0.0816632,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.58,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-04-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T21:25:51",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"PETR3\",\"UNIP3\",\"LOGN3\",\"CMIG3\",\"CMIG4\",\"KEPL3\",\"EQPA3\",\"SMTO3\",\"BRAP3\",\"TAEE3\",\"TAEE11\",\"VIVT3\",\"INTB3\",\"AALR3\",\"CGRA4\",\"ORVR3\",\"AGRO3\",\"HYPE3\",\"CPFE3\",\"BBAS3\",\"BEEF3\",\"GRND3\",\"VULC3\",\"ABCB4\",\"ENGI4\"],\"justificativa\":\"Priorizei ações com Sharpe elevado, drawdown contido e momento recente majoritariamente positivo. Incluí nomes de baixa volatilidade e baixo beta (TAEE3, TAEE11, VIVT3, CPFE3) para reduzir o risco da carteira e diversifiquei entre perfis distintos de retorno e beta. Evitei ativos com volatilidade extrema ou Sharpe negativo, cujos retornos passados são estatisticamente menos confiáveis.\"}"
+}

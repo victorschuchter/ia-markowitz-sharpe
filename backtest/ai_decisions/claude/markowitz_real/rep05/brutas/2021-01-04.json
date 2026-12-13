@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8075,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "c0412373-9923-466f-bfa5-24a925280e67",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8325,
+ "tokens_saida": 430,
+ "custo_equivalente_usd": 0.0718921,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.99,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-01-04",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:25:03",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"WEGE3\",\"VALE3\",\"BRAP4\",\"FRAS3\",\"TASA3\",\"CRPG5\",\"AGRO3\",\"SUZB3\",\"KLBN4\",\"UNIP3\",\"TAEE11\",\"KEPL3\",\"CAML3\",\"MGLU3\",\"CSNA3\",\"ENGI3\",\"ENEV3\",\"B3SA3\",\"BMEB4\",\"CGRA3\",\"DEXP3\",\"PRIO3\",\"OIBR4\",\"USIM3\",\"RADL3\"],\"justificativa\":\"Priorizei ações com Sharpe elevado e, em geral, tendência positiva em 60 dias, evitando parte dos nomes de volatilidade extrema cujo retorno parece vir de saltos pontuais (ex.: RCSL3, AZEV3). Incluí ativos de beta e volatilidade baixos (TAEE11, AGRO3, KEPL3, CAML3, RADL3, CRPG5) para diversificar e reduzir o risco da carteira. A lista de 25 nomes dá margem ao otimizador com teto de 10%, limitando a redundância entre classes da mesma empresa.\"}"
+}

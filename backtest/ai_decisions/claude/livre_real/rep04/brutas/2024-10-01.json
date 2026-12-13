@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9641,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "e33424c6-75f4-453c-b63b-9a4090e39057",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9947,
+ "tokens_saida": 571,
+ "custo_equivalente_usd": 0.0874011,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.64,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-10-01",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T21:22:56",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"ITUB3\",\"peso\":0.1},{\"ativo\":\"ITSA4\",\"peso\":0.07},{\"ativo\":\"PSSA3\",\"peso\":0.09},{\"ativo\":\"WEGE3\",\"peso\":0.08},{\"ativo\":\"SBSP3\",\"peso\":0.07},{\"ativo\":\"CLSC4\",\"peso\":0.08},{\"ativo\":\"VIVT3\",\"peso\":0.08},{\"ativo\":\"TIMS3\",\"peso\":0.06},{\"ativo\":\"CSMG3\",\"peso\":0.06},{\"ativo\":\"CXSE3\",\"peso\":0.05},{\"ativo\":\"BBSE3\",\"peso\":0.05},{\"ativo\":\"SAPR11\",\"peso\":0.04},{\"ativo\":\"CMIG4\",\"peso\":0.04},{\"ativo\":\"DIRR3\",\"peso\":0.04},{\"ativo\":\"POMO4\",\"peso\":0.03},{\"ativo\":\"BMEB4\",\"peso\":0.03},{\"ativo\":\"EALT4\",\"peso\":0.03}],\"justificativa\":\"A carteira prioriza ações com Sharpe elevado, volatilidade e drawdown moderados e momentum positivo em 60 dias. Os maiores pesos ficam em papéis de beta baixo, com posições menores nos mais voláteis (DIRR3, POMO4, BMEB4, EALT4). Foram evitados ativos com retornos extremos e risco muito alto, como AMBP3, embora o desempenho passado não garanta resultados futuros.\"}"
+}

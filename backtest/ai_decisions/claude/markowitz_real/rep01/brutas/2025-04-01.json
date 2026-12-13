@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9464,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "be420958-09fc-4975-9f99-a5c0dd0200b4",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9713,
+ "tokens_saida": 431,
+ "custo_equivalente_usd": 0.083155,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.88,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-04-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T21:28:10",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"FRAS3\",\"BBSE3\",\"PSSA3\",\"CMIG3\",\"CLSC4\",\"TGMA3\",\"DIRR3\",\"CURY3\",\"PRNR3\",\"PFRM3\",\"SBSP3\",\"PETR3\",\"BMOB3\",\"TTEN3\",\"VLID3\",\"BMEB4\",\"ITUB3\",\"ABEV3\",\"CPLE3\",\"TRIS3\",\"CMIN3\",\"RPMG3\",\"EALT4\",\"AMBP3\"],\"justificativa\":\"Seleção de ações com Sharpe elevado em 250 pregões, em geral com drawdown contido e tendência recente positiva em 20 e 60 dias. Combina nomes defensivos de beta baixo (BBSE3, PSSA3, CLSC4, ABEV3, PETR3) com nomes de maior retorno e momentum (FRAS3, DIRR3, CURY3, BMOB3), para favorecer a diversificação na otimização. AMBP3 entra pelo Sharpe mais alto da tabela, apesar da volatilidade e do drawdown extremos, com o risco limitado pelo teto de 10%.\"}"
+}

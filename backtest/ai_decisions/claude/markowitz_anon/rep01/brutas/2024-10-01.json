@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9011,
+   "tokens_saida": 25
+  }
+ },
+ "id_resposta": "a140add4-c9e6-43db-8038-66a23ecb1714",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9259,
+ "tokens_saida": 338,
+ "custo_equivalente_usd": 0.0776192,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.62,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-10-01",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T17:07:43",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A064\",\"A069\",\"A042\",\"A004\",\"A016\",\"A167\",\"A029\",\"A047\",\"A109\",\"A075\",\"A149\",\"A153\",\"A110\",\"A142\",\"A018\",\"A083\",\"A034\",\"A013\",\"A012\",\"A114\",\"A199\",\"A161\",\"A181\",\"A150\",\"A174\",\"A136\"],\"justificativa\":\"Seleção das ações com maior Sharpe em 249 pregões, priorizando volatilidade e drawdown moderados e retorno de 60 dias positivo. Combina nomes defensivos de beta baixo (A064, A042, A016, A167, A136) com líderes de momentum (A069, A075, A149, A150) para favorecer a diversificação na otimização. A150 tem retorno concentrado nos últimos 60 dias e risco elevado, mitigado pelo teto de 10%; Sharpe passado não garante desempenho futuro.\"}"
+}

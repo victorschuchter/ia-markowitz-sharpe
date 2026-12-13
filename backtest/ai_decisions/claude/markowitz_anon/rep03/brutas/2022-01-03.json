@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8538,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "40877692-76b5-47c2-b197-f7d05906b467",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8787,
+ "tokens_saida": 330,
+ "custo_equivalente_usd": 0.0736344,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.04,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-01-03",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T17:05:54",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A205\",\"A173\",\"A061\",\"A202\",\"A119\",\"A046\",\"A014\",\"A153\",\"A045\",\"A127\",\"A093\",\"A118\",\"A160\",\"A149\",\"A144\",\"A168\",\"A161\",\"A088\",\"A187\",\"A064\",\"A050\",\"A198\",\"A111\",\"A062\"],\"justificativa\":\"Priorizei ações com Sharpe elevado (em geral acima de 0,7) e drawdowns moderados, com tendência de 20 e 60 dias majoritariamente positiva. Incluí nomes de baixa volatilidade e beta reduzido (A088, A161, A187, A014, A046, A111) para diversificar e reduzir o risco da carteira. Evitei ações de volatilidade extrema ou com forte reversão recente, como A137, A115 e A199, cujo Sharpe histórico tende a ser menos confiável.\"}"
+}

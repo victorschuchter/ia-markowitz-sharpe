@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8931,
+   "tokens_saida": 25
+  }
+ },
+ "id_resposta": "36511334-e025-4bb4-a514-f474bf598e8c",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9180,
+ "tokens_saida": 404,
+ "custo_equivalente_usd": 0.0782992,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.61,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2026-04-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:29:00",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"CSMG3\",\"CLSC4\",\"PINE4\",\"FIQE3\",\"CEBR3\",\"JHSF3\",\"ITUB3\",\"ENEV3\",\"CPLE3\",\"BRSR3\",\"TIMS3\",\"VIVT3\",\"SBSP3\",\"ITSA4\",\"MDNE3\",\"SEER3\",\"UGPA3\",\"PRIO3\",\"PETR4\",\"MTSA4\",\"TECN3\",\"TEND3\",\"EUCA4\",\"VALE3\",\"BMOB3\",\"CMIG4\"],\"justificativa\":\"Selecionei ações com Sharpe elevado (em geral acima de 1,2), drawdown contido e momentum de 20 e 60 dias majoritariamente positivo. Incluí ativos de beta baixo e perfis de risco distintos (como CEBR3, CLSC4, MTSA4, PRIO3 e PETR4) para favorecer a diversificação na otimização de Markowitz. Evitei classes duplicadas do mesmo emissor e papéis com Sharpe negativo ou queda recente acentuada.\"}"
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9641,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "1ecd945e-f5eb-41a1-94f7-3df2628abb40",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9947,
+ "tokens_saida": 561,
+ "custo_equivalente_usd": 0.0872001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.51,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-10-01",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:22:57",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"ITUB3\",\"peso\":0.09},{\"ativo\":\"ITSA4\",\"peso\":0.07},{\"ativo\":\"PSSA3\",\"peso\":0.09},{\"ativo\":\"WEGE3\",\"peso\":0.08},{\"ativo\":\"VIVT3\",\"peso\":0.08},{\"ativo\":\"SBSP3\",\"peso\":0.07},{\"ativo\":\"CSMG3\",\"peso\":0.06},{\"ativo\":\"CLSC4\",\"peso\":0.07},{\"ativo\":\"TIMS3\",\"peso\":0.06},{\"ativo\":\"DIRR3\",\"peso\":0.05},{\"ativo\":\"POMO4\",\"peso\":0.04},{\"ativo\":\"CXSE3\",\"peso\":0.05},{\"ativo\":\"SAPR11\",\"peso\":0.05},{\"ativo\":\"BMEB4\",\"peso\":0.04},{\"ativo\":\"CMIG4\",\"peso\":0.03},{\"ativo\":\"ORVR3\",\"peso\":0.03},{\"ativo\":\"EALT4\",\"peso\":0.02},{\"ativo\":\"CMIN3\",\"peso\":0.02}],\"justificativa\":\"Seleção de ações com Sharpe elevado, momentum positivo em 60 dias e drawdown contido, com pesos maiores nas de menor volatilidade. A carteira é diversificada entre 18 ativos, com beta médio abaixo do mercado. Ativos de volatilidade extrema foram evitados e os mais voláteis incluídos têm peso reduzido.\"}"
+}

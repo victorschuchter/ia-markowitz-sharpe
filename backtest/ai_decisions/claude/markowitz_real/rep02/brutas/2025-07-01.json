@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9340,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "a21be9a7-98be-4758-ab5b-9c342c3d5321",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9589,
+ "tokens_saida": 409,
+ "custo_equivalente_usd": 0.0817106,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.68,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-07-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:28:24",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"PSSA3\",\"CLSC4\",\"SBSP3\",\"PFRM3\",\"TEND3\",\"DIRR3\",\"LAVV3\",\"BMOB3\",\"TGMA3\",\"ITUB3\",\"CPLE3\",\"FRAS3\",\"SAPR11\",\"SAPR3\",\"PINE4\",\"TIMS3\",\"VIVT3\",\"VULC3\",\"CSMG3\",\"MDNE3\",\"WHRL4\",\"CGRA4\",\"BPAC3\",\"BBDC4\",\"VLID3\",\"BMEB4\"],\"justificativa\":\"Seleção de ações com Sharpe elevado no período, priorizando volatilidade e drawdown moderados e tendência positiva em 60 dias. Combina nomes de beta baixo (PSSA3, CLSC4, WHRL4, CGRA4, SAPR11) com nomes de maior retorno (TEND3, MDNE3, PFRM3) para favorecer a diversificação na otimização. Foram evitados ativos com retornos extremos e volatilidade muito alta, como AMBP3, pelo risco de reversão.\"}"
+}

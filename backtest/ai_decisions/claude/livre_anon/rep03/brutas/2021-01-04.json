@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 7585,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "dd2694cc-5835-4a86-b3d0-5904e4ded2b8",
+ "motivo_parada": "completed",
+ "tokens_entrada": 7892,
+ "tokens_saida": 572,
+ "custo_equivalente_usd": 0.0707735,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.52,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-01-04",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T16:59:47",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A110\",\"peso\":0.07},{\"ativo\":\"A176\",\"peso\":0.07},{\"ativo\":\"A123\",\"peso\":0.07},{\"ativo\":\"A053\",\"peso\":0.07},{\"ativo\":\"A049\",\"peso\":0.06},{\"ativo\":\"A159\",\"peso\":0.06},{\"ativo\":\"A014\",\"peso\":0.06},{\"ativo\":\"A086\",\"peso\":0.05},{\"ativo\":\"A005\",\"peso\":0.07},{\"ativo\":\"A138\",\"peso\":0.07},{\"ativo\":\"A151\",\"peso\":0.05},{\"ativo\":\"A030\",\"peso\":0.05},{\"ativo\":\"A153\",\"peso\":0.05},{\"ativo\":\"A162\",\"peso\":0.04},{\"ativo\":\"A090\",\"peso\":0.04},{\"ativo\":\"A103\",\"peso\":0.03},{\"ativo\":\"A122\",\"peso\":0.02},{\"ativo\":\"A133\",\"peso\":0.02},{\"ativo\":\"A037\",\"peso\":0.02},{\"ativo\":\"A102\",\"peso\":0.03}],\"justificativa\":\"A carteira prioriza ações com Sharpe alto e momentum positivo em 60 dias, com pesos maiores nas de menor volatilidade. Ativos defensivos de beta baixo (A005, A138, A151, A030) reduzem o risco total, enquanto nomes muito voláteis (A122, A133, A102) têm peso pequeno. A diversificação em 20 ações limita o risco específico, mas retornos passados não garantem resultados futuros.\"}"
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8792,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "dd5c97cd-a62e-418a-a49e-fd7eff3af11d",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9097,
+ "tokens_saida": 580,
+ "custo_equivalente_usd": 0.08069420000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.68,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-04-01",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T17:00:59",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A197\",\"peso\":0.08},{\"ativo\":\"A207\",\"peso\":0.08},{\"ativo\":\"A184\",\"peso\":0.07},{\"ativo\":\"A143\",\"peso\":0.06},{\"ativo\":\"A120\",\"peso\":0.07},{\"ativo\":\"A101\",\"peso\":0.07},{\"ativo\":\"A182\",\"peso\":0.06},{\"ativo\":\"A125\",\"peso\":0.05},{\"ativo\":\"A072\",\"peso\":0.05},{\"ativo\":\"A065\",\"peso\":0.05},{\"ativo\":\"A115\",\"peso\":0.07},{\"ativo\":\"A192\",\"peso\":0.06},{\"ativo\":\"A082\",\"peso\":0.05},{\"ativo\":\"A213\",\"peso\":0.04},{\"ativo\":\"A070\",\"peso\":0.04},{\"ativo\":\"A049\",\"peso\":0.03},{\"ativo\":\"A095\",\"peso\":0.03},{\"ativo\":\"A025\",\"peso\":0.02},{\"ativo\":\"A152\",\"peso\":0.02}],\"justificativa\":\"Carteira de 19 ações com Sharpe acima de 1, priorizando volatilidade moderada, drawdown contido e, na maioria, retorno positivo em 60 dias. Os pesos favorecem o melhor equilíbrio entre retorno e risco, com ativos de baixa volatilidade e baixo beta (A115, A192, A082) como parcela defensiva. Ações de volatilidade extrema foram evitadas, e a diversificação reduz o risco específico, embora desempenho passado não garanta retorno futuro.\"}"
+}

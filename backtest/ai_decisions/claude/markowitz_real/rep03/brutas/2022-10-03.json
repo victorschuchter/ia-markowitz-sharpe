@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 10023,
+   "tokens_saida": 25
+  }
+ },
+ "id_resposta": "2e21d9a5-4ba7-42fb-9138-876c67893b3a",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10273,
+ "tokens_saida": 381,
+ "custo_equivalente_usd": 0.08669239999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.35,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-10-03",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:26:19",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"KEPL3\",\"LOGN3\",\"PETR3\",\"LAND3\",\"MILS3\",\"CMIG3\",\"CURY3\",\"UNIP6\",\"HYPE3\",\"BBSE3\",\"AALR3\",\"CPFE3\",\"BBAS3\",\"ORVR3\",\"ABCB4\",\"RANI3\",\"MDIA3\",\"VULC3\",\"SBSP3\",\"EALT4\",\"TAEE11\",\"ITUB4\",\"DIRR3\",\"ALUP4\",\"EQTL3\"],\"justificativa\":\"Seleção baseada nos maiores índices de Sharpe da janela, priorizando drawdown moderado e tendência de 60 dias positiva na maioria dos nomes. Incluí ações de beta e volatilidade baixos (LAND3, BBSE3, TAEE11, ALUP4, EQTL3) para dar diversificação à otimização de Markowitz. Evitei classes duplicadas da mesma empresa, e o retorno passado não garante o desempenho futuro.\"}"
+}

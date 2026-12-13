@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8220,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "11cde973-b8cf-4a25-9776-3e17c78edbe0",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8469,
+ "tokens_saida": 427,
+ "custo_equivalente_usd": 0.0729986,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.08,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-04-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:25:08",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"FRAS3\",\"CRPG5\",\"TAEE11\",\"VALE3\",\"UNIP3\",\"UNIP6\",\"FESA4\",\"GOAU3\",\"GGBR3\",\"BRAP4\",\"CSNA3\",\"TASA3\",\"LWSA3\",\"SLCE3\",\"MTSA4\",\"SHUL4\",\"KEPL3\",\"WEGE3\",\"ROMI3\",\"BPAC11\",\"PRIO3\",\"PCAR3\",\"ENEV3\",\"SMTO3\",\"KLBN11\",\"ETER3\",\"DEXP3\",\"BMEB4\"],\"justificativa\":\"Priorizei ações com Sharpe elevado, drawdown contido e volatilidade moderada, combinadas a nomes de beta baixo para reduzir o risco da carteira. Evitei duplicar classes da mesma empresa, salvo UNIP3/UNIP6, e excluí papéis de volatilidade extrema, cujo retorno passado é pouco confiável. A seleção reúne perfis de beta variados para dar à otimização de Markowitz espaço para diversificar com teto de 10%; retornos passados não garantem resultados futuros.\"}"
+}

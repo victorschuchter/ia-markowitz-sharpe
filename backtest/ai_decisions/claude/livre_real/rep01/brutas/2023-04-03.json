@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9803,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "bf1d6a6a-28b2-48b4-a874-1998020da746",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10108,
+ "tokens_saida": 597,
+ "custo_equivalente_usd": 0.08922530000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.72,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-04-03",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T21:21:21",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"BBSE3\",\"peso\":0.1},{\"ativo\":\"BEES3\",\"peso\":0.09},{\"ativo\":\"BEES4\",\"peso\":0.08},{\"ativo\":\"AALR3\",\"peso\":0.08},{\"ativo\":\"RANI3\",\"peso\":0.07},{\"ativo\":\"BBAS3\",\"peso\":0.07},{\"ativo\":\"CURY3\",\"peso\":0.06},{\"ativo\":\"CMIG3\",\"peso\":0.06},{\"ativo\":\"POMO4\",\"peso\":0.06},{\"ativo\":\"PLPL3\",\"peso\":0.04},{\"ativo\":\"ROMI3\",\"peso\":0.05},{\"ativo\":\"LEVE3\",\"peso\":0.05},{\"ativo\":\"DIRR3\",\"peso\":0.03},{\"ativo\":\"LOGN3\",\"peso\":0.04},{\"ativo\":\"CSMG3\",\"peso\":0.04},{\"ativo\":\"WEGE3\",\"peso\":0.04},{\"ativo\":\"TTEN3\",\"peso\":0.02},{\"ativo\":\"CXSE3\",\"peso\":0.02}],\"justificativa\":\"A carteira prioriza ações com Sharpe elevado e momento positivo em 60 dias, com pesos maiores nas de menor volatilidade e beta (BBSE3, BEES3, BEES4, AALR3). Nomes mais voláteis e de forte tendência, como CURY3, PLPL3 e DIRR3, têm pesos moderados para limitar o risco. São 18 ações, para diluir o risco específico; as estatísticas são históricas e não garantem retorno futuro.\"}"
+}

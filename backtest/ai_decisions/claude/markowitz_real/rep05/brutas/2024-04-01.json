@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9643,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "fbad36b1-e282-4fce-a0b2-ea5023828c44",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9893,
+ "tokens_saida": 404,
+ "custo_equivalente_usd": 0.0840739,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.63,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-04-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:27:33",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"CXSE3\",\"POMO3\",\"UGPA3\",\"FRAS3\",\"ITUB3\",\"EUCA4\",\"PETR4\",\"SBSP3\",\"TIMS3\",\"BAZA3\",\"CLSC4\",\"CEBR6\",\"DMVF3\",\"GGPS3\",\"SUZB3\",\"KLBN11\",\"PSSA3\",\"BMEB4\",\"BPAC11\",\"CEAB3\",\"MDNE3\",\"BIOM3\",\"EALT4\",\"BBAS3\",\"LAVV3\",\"TGMA3\",\"PLPL3\",\"VLID3\"],\"justificativa\":\"Seleção focada em ações com Sharpe elevado, priorizando drawdown contido e momentum recente favorável. Inclui ativos de beta baixo e setores variados (seguros, energia, saneamento, papel, bancos, indústria, construção) para reduzir a correlação e favorecer a otimização de Markowitz. Evitei classes duplicadas da mesma empresa e limitei nomes de volatilidade muito alta aos que têm retorno compensador ou beta baixo.\"}"
+}

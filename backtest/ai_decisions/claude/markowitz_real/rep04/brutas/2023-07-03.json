@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9481,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "c7d8ff17-41aa-4db8-971c-05769173f819",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9730,
+ "tokens_saida": 390,
+ "custo_equivalente_usd": 0.0824727,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.66,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-07-03",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T21:26:55",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"PLPL3\",\"BEES3\",\"BEES4\",\"POMO4\",\"POMO3\",\"CURY3\",\"LEVE3\",\"BRSR6\",\"CSMG3\",\"CXSE3\",\"RADL3\",\"PSSA3\",\"BBAS3\",\"TGMA3\",\"CAMB3\",\"GMAT3\",\"GGBR3\",\"SHUL4\",\"WEGE3\",\"VULC3\",\"SMFT3\",\"EQTL3\",\"OPCT3\",\"PETR3\",\"AALR3\",\"RANI3\"],\"justificativa\":\"Seleção de ações com Sharpe elevado no período, priorizando drawdown moderado e tendência recente majoritariamente positiva. Incluí nomes de beta baixo (BEES3, BEES4, CXSE3, RANI3, AALR3) e de perfis de risco distintos para favorecer a diversificação na otimização de Markowitz. Evitei papéis com volatilidade extrema ou retorno concentrado em altas muito recentes, pois retornos passados podem não se repetir.\"}"
+}

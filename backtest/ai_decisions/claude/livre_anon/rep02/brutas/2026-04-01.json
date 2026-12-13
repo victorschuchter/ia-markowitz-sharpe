@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8382,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "aa12ea8c-061f-44a2-aa7c-8f3c5a6b86ea",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8689,
+ "tokens_saida": 505,
+ "custo_equivalente_usd": 0.07589119999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.25,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2026-04-01",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T17:04:30",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A164\",\"peso\":0.1},{\"ativo\":\"A195\",\"peso\":0.1},{\"ativo\":\"A175\",\"peso\":0.09},{\"ativo\":\"A103\",\"peso\":0.07},{\"ativo\":\"A104\",\"peso\":0.07},{\"ativo\":\"A105\",\"peso\":0.07},{\"ativo\":\"A185\",\"peso\":0.06},{\"ativo\":\"A049\",\"peso\":0.06},{\"ativo\":\"A115\",\"peso\":0.06},{\"ativo\":\"A113\",\"peso\":0.05},{\"ativo\":\"A033\",\"peso\":0.04},{\"ativo\":\"A131\",\"peso\":0.04},{\"ativo\":\"A165\",\"peso\":0.04},{\"ativo\":\"A018\",\"peso\":0.04},{\"ativo\":\"A076\",\"peso\":0.03},{\"ativo\":\"A120\",\"peso\":0.03},{\"ativo\":\"A096\",\"peso\":0.03},{\"ativo\":\"A198\",\"peso\":0.02}],\"justificativa\":\"Seleção de ações com Sharpe elevado, drawdown contido e momentum positivo em 60 dias. Os pesos favorecem maior Sharpe e menor volatilidade, com posições menores nas ações mais voláteis. A carteira combina 18 ativos com betas variados para diversificar, lembrando que retornos passados não garantem resultados futuros.\"}"
+}

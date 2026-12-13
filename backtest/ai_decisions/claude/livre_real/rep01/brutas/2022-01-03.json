@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9136,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "c60994c9-4ce7-47d6-8e4f-c2419c122e01",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9442,
+ "tokens_saida": 581,
+ "custo_equivalente_usd": 0.0835106,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.84,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-01-03",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T21:20:11",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"UNIP3\",\"peso\":0.09},{\"ativo\":\"BMEB4\",\"peso\":0.08},{\"ativo\":\"TAEE11\",\"peso\":0.08},{\"ativo\":\"EQPA3\",\"peso\":0.07},{\"ativo\":\"CMIG3\",\"peso\":0.07},{\"ativo\":\"VIVT3\",\"peso\":0.07},{\"ativo\":\"BRKM5\",\"peso\":0.05},{\"ativo\":\"SLCE3\",\"peso\":0.05},{\"ativo\":\"CLSC4\",\"peso\":0.05},{\"ativo\":\"KEPL3\",\"peso\":0.05},{\"ativo\":\"FRAS3\",\"peso\":0.05},{\"ativo\":\"SMTO3\",\"peso\":0.05},{\"ativo\":\"FESA4\",\"peso\":0.04},{\"ativo\":\"GOAU3\",\"peso\":0.04},{\"ativo\":\"MTSA4\",\"peso\":0.04},{\"ativo\":\"TASA4\",\"peso\":0.03},{\"ativo\":\"EALT4\",\"peso\":0.03},{\"ativo\":\"BRAP4\",\"peso\":0.03},{\"ativo\":\"AGRO3\",\"peso\":0.03}],\"justificativa\":\"Seleção por Sharpe elevado, momentum positivo ou estável e drawdown moderado, evitando ações de volatilidade extrema. Os pesos maiores vão para ativos com melhor relação risco-retorno e baixo beta, com diversificação entre 19 ações e sem duplicar classes da mesma empresa. Retornos passados não garantem resultados futuros.\"}"
+}

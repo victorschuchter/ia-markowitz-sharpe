@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 10047,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "853b5393-f0f7-44cb-9844-a805282a7f7b",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10297,
+ "tokens_saida": 375,
+ "custo_equivalente_usd": 0.08676529999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.4,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-01-02",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:26:28",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"BBSE3\",\"HYPE3\",\"AALR3\",\"RECV3\",\"PRIO3\",\"LOGN3\",\"CURY3\",\"MILS3\",\"KEPL3\",\"ASAI3\",\"SBSP3\",\"CPFE3\",\"CMIG4\",\"BRAP4\",\"LAND3\",\"BEES4\",\"ALUP11\",\"TUPY3\",\"GOAU3\",\"RANI3\",\"CPLE3\",\"AGRO3\"],\"justificativa\":\"Priorizei ações com Sharpe elevado no período e, em geral, drawdown contido e retornos recentes resilientes. Incluí nomes de beta baixo (BBSE3, LAND3, BEES4, AALR3, BRAP4) para favorecer a diversificação e reduzir a volatilidade na otimização. Evitei classes duplicadas da mesma empresa e papéis com forte deterioração em 60 dias, mantendo 22 ativos para dar flexibilidade ao teto de 10%.\"}"
+}

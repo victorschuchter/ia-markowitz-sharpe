@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9164,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "804af218-93f4-4a5d-a341-a2b576beb136",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9413,
+ "tokens_saida": 305,
+ "custo_equivalente_usd": 0.078205,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 3.91,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-01-02",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T17:07:56",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A027\",\"A029\",\"A035\",\"A041\",\"A050\",\"A070\",\"A108\",\"A131\",\"A206\",\"A207\",\"A039\",\"A148\",\"A215\",\"A161\",\"A211\",\"A168\",\"A172\",\"A203\",\"A144\",\"A115\",\"A060\",\"A046\"],\"justificativa\":\"Seleção das ações com maior Sharpe em 250 pregões, priorizando drawdown contido e retornos recentes de 20 e 60 dias positivos ou estáveis. Incluí nomes de beta baixo (A041, A168, A211, A203, A046) para favorecer a diversificação na otimização de Markowitz. Ativos de alta volatilidade, como A148 e A035, entram pelo Sharpe elevado, com o risco limitado pelo teto de 10%.\"}"
+}

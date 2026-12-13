@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8897,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "7c153723-e261-4c8c-af80-5a798535d4af",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9147,
+ "tokens_saida": 370,
+ "custo_equivalente_usd": 0.0773503,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.45,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2026-01-02",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T21:28:47",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"PINE4\",\"LAVV3\",\"CSMG3\",\"CLSC4\",\"ENEV3\",\"COGN3\",\"BPAC3\",\"JHSF3\",\"ITUB3\",\"CEBR3\",\"CEBR6\",\"ECOR3\",\"ORVR3\",\"FIQE3\",\"CPFE3\",\"ALPA4\",\"TRIS3\",\"ITSA4\",\"MILS3\",\"BRSR6\",\"VULC3\",\"VALE3\",\"PGMN3\",\"BMEB4\",\"TAEE4\"],\"justificativa\":\"Seleção de ações com Sharpe elevado, drawdown contido e, na maioria, momentum positivo em 20 e 60 dias. Combina nomes de beta baixo (CLSC4, CEBR3, PINE4, TAEE4, VALE3) com outros de maior retorno, para favorecer a diversificação na otimização de Markowitz. Foram evitados ativos com volatilidade extrema ou queda recente acentuada.\"}"
+}

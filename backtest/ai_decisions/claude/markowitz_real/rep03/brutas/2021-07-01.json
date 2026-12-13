@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8345,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "31f9af4b-2b7c-4d2b-86cc-b00e7bc118e2",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8595,
+ "tokens_saida": 400,
+ "custo_equivalente_usd": 0.07347909999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.48,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-07-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:25:23",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"UNIP3\",\"UNIP6\",\"CRPG5\",\"FRAS3\",\"MTSA4\",\"CSNA3\",\"BRAP4\",\"VALE3\",\"SLCE3\",\"TAEE11\",\"BRKM3\",\"GOAU3\",\"TASA3\",\"PTBL3\",\"FESA4\",\"USIM5\",\"SHUL4\",\"KEPL3\",\"BMEB4\",\"SMTO3\",\"LEVE3\",\"PCAR3\",\"ALPA3\",\"WHRL4\",\"ALUP4\",\"KLBN3\"],\"justificativa\":\"Priorizei ações com Sharpe elevado, drawdown contido e tendência de 60 dias em geral positiva, evitando papéis de volatilidade extrema. Incluí nomes de beta baixo e volatilidade moderada (TAEE11, WHRL4, ALUP4, BMEB4, KLBN3) para diversificar e reduzir o risco da carteira. Limitei classes duplicadas do mesmo emissor para dar ao otimizador fontes de retorno menos correlacionadas.\"}"
+}

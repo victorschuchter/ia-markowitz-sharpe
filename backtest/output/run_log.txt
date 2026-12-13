@@ -1,0 +1,64 @@
+﻿Capital R$ 1,000,000; 1ª compra em 2021-01-04; rebalanceamento trimestral; janela de 12 meses (histórico desde 2020-01-02)
+
+                                                     patrimonio_final  retorno_total_%  retorno_anual_%  vol_anual_%  sharpe_anual  max_drawdown_%  assimetria  curtose
+Markowitz sem IA (sem custos)                              2227091.69           122.71            14.70        18.45          0.25          -27.17       -1.21    14.18
+Markowitz sem IA (com custos)                              2080323.44           108.03            13.37        18.52          0.19          -28.24       -1.22    14.02
+claude | IA livre | anon | rep01 (sem custos)              2422040.79           142.20            16.36        17.16          0.33          -19.73       -0.88     8.54
+claude | IA livre | anon | rep01 (com custos)              2242890.83           124.29            14.84        17.24          0.26          -20.09       -0.89     8.40
+claude | IA livre | anon | rep02 (sem custos)              2314799.30           131.48            15.46        17.26          0.29          -19.90       -1.04    10.45
+claude | IA livre | anon | rep02 (com custos)              2138925.92           113.89            13.91        17.34          0.21          -20.72       -1.05    10.30
+claude | IA livre | anon | rep03 (sem custos)              2260501.62           126.05            15.00        17.29          0.27          -19.46       -1.10    11.62
+claude | IA livre | anon | rep03 (com custos)              2089033.49           108.90            13.45        17.36          0.19          -19.83       -1.11    11.45
+claude | IA livre | anon | rep04 (sem custos)              2407157.67           140.72            16.24        17.24          0.33          -20.45       -1.02    10.53
+claude | IA livre | anon | rep04 (com custos)              2228179.08           122.82            14.71        17.32          0.25          -20.79       -1.03    10.38
+claude | IA livre | anon | rep05 (sem custos)              2380240.84           138.02            16.02        17.10          0.32          -18.91       -0.85     8.19
+claude | IA livre | anon | rep05 (com custos)              2202464.22           120.25            14.48        17.18          0.24          -19.24       -0.86     8.03
+claude | IA + Markowitz | anon | rep01 (sem custos)        2208554.55           120.86            14.54        18.05          0.24          -24.86       -1.10    12.49
+claude | IA + Markowitz | anon | rep01 (com custos)        2049868.18           104.99            13.08        18.14          0.17          -25.14       -1.11    12.32
+claude | IA + Markowitz | anon | rep02 (sem custos)        2316132.97           131.61            15.48        17.84          0.29          -23.43       -1.13    11.91
+claude | IA + Markowitz | anon | rep02 (com custos)        2147578.73           114.76            13.99        17.92          0.22          -23.69       -1.14    11.74
+claude | IA + Markowitz | anon | rep03 (sem custos)        2202878.00           120.29            14.49        17.89          0.24          -24.70       -1.05    11.26
+claude | IA + Markowitz | anon | rep03 (com custos)        2043805.77           104.38            13.03        17.98          0.17          -25.77       -1.06    11.09
+claude | IA + Markowitz | anon | rep04 (sem custos)        2190104.77           119.01            14.37        17.96          0.23          -24.80       -1.06    11.72
+claude | IA + Markowitz | anon | rep04 (com custos)        2033684.03           103.37            12.93        18.05          0.16          -25.11       -1.07    11.57
+claude | IA + Markowitz | anon | rep05 (sem custos)        2171387.22           117.14            14.21        18.20          0.22          -24.34       -1.24    14.38
+claude | IA + Markowitz | anon | rep05 (com custos)        2017783.47           101.78            12.78        18.29          0.16          -25.40       -1.25    14.21
+Ibovespa                                                   1489338.55            48.93             7.06        19.17         -0.12          -26.50       -0.89    13.71 
+
+Teste de Ledoit-Wolf (H0: Sharpe iguais)
+                                            carteira                        contra  dif_sharpe_anual  p_valor
+                      Markowitz sem IA (com custos)                      Ibovespa             0.302    0.306
+      claude | IA livre | anon | rep01 (com custos)                      Ibovespa             0.377    0.135
+      claude | IA livre | anon | rep01 (com custos) Markowitz sem IA (com custos)             0.075    0.718
+      claude | IA livre | anon | rep02 (com custos)                      Ibovespa             0.329    0.197
+      claude | IA livre | anon | rep02 (com custos) Markowitz sem IA (com custos)             0.028    0.893
+      claude | IA livre | anon | rep03 (com custos)                      Ibovespa             0.306    0.219
+      claude | IA livre | anon | rep03 (com custos) Markowitz sem IA (com custos)             0.004    0.984
+      claude | IA livre | anon | rep04 (com custos)                      Ibovespa             0.370    0.141
+      claude | IA livre | anon | rep04 (com custos) Markowitz sem IA (com custos)             0.068    0.744
+      claude | IA livre | anon | rep05 (com custos)                      Ibovespa             0.359    0.161
+      claude | IA livre | anon | rep05 (com custos) Markowitz sem IA (com custos)             0.057    0.777
+claude | IA + Markowitz | anon | rep01 (com custos)                      Ibovespa             0.288    0.337
+claude | IA + Markowitz | anon | rep01 (com custos) Markowitz sem IA (com custos)            -0.014    0.914
+claude | IA + Markowitz | anon | rep02 (com custos)                      Ibovespa             0.332    0.247
+claude | IA + Markowitz | anon | rep02 (com custos) Markowitz sem IA (com custos)             0.030    0.828
+claude | IA + Markowitz | anon | rep03 (com custos)                      Ibovespa             0.285    0.331
+claude | IA + Markowitz | anon | rep03 (com custos) Markowitz sem IA (com custos)            -0.017    0.897
+claude | IA + Markowitz | anon | rep04 (com custos)                      Ibovespa             0.280    0.335
+claude | IA + Markowitz | anon | rep04 (com custos) Markowitz sem IA (com custos)            -0.022    0.872
+claude | IA + Markowitz | anon | rep05 (com custos)                      Ibovespa             0.273    0.340
+claude | IA + Markowitz | anon | rep05 (com custos) Markowitz sem IA (com custos)            -0.029    0.828
+                                           Ibovespa Markowitz sem IA (com custos)            -0.302    0.306
+
+Variação entre repetições (com custos):
+                         grupo  n_reps  sharpe_com_mediana  sharpe_com_min  sharpe_com_max  sharpe_com_desvio  jaccard_medio  sobreposicao_media  rejeicoes_total
+      claude | IA livre | anon       5               0.243           0.190           0.261              0.030          0.898               0.941                0
+claude | IA + Markowitz | anon       5               0.169           0.157           0.216              0.023          0.881               0.941                0
+
+H4 (IA livre varia mais que IA + Markowitz?):
+ modelo  var  desvio_sharpe_livre  desvio_sharpe_ia_markowitz  jaccard_livre  jaccard_ia_markowitz  livre_varia_mais
+claude anon                 0.03                       0.023          0.898                 0.881             False
+
+Resultados gravados em C:\Users\victor schuchter\OneDrive\Área de Trabalho\Ias\backtest\output
+Gráfico salvo em C:\Users\victor schuchter\OneDrive\Área de Trabalho\Ias\backtest\output\fronteira_2021-01-04.png
+Site gerado em C:\Users\victor schuchter\OneDrive\Área de Trabalho\Ias\backtest\output\site\index.html (755 KB)

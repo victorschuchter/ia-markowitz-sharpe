@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9769,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "9be61b50-eeb4-4dbf-a8a8-9feccd075abb",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10018,
+ "tokens_saida": 413,
+ "custo_equivalente_usd": 0.0852655,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.54,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-01-02",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:28:01",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"WEGE3\",\"CMIG4\",\"CLSC4\",\"KLBN3\",\"KLBN11\",\"PSSA3\",\"FRAS3\",\"BMEB4\",\"TECN3\",\"BBSE3\",\"SBSP3\",\"CXSE3\",\"PETR3\",\"SUZB3\",\"TTEN3\",\"VLID3\",\"TGMA3\",\"PFRM3\",\"EALT4\",\"DIRR3\",\"PRNR3\",\"AMBP3\"],\"justificativa\":\"Priorizei ações com Sharpe de 250 dias positivo e mais elevado, em geral com drawdown moderado e momento recente de 20 e 60 dias estável ou favorável. Incluí nomes de beta baixo (WEGE3, CLSC4, PETR3, SUZB3, BBSE3) para favorecer a diversificação na otimização de Markowitz. AMBP3 e DIRR3 entram pelo Sharpe alto, apesar da fraqueza recente e, no caso de AMBP3, da volatilidade e do drawdown elevados, com risco limitado pelo teto de 10%.\"}"
+}

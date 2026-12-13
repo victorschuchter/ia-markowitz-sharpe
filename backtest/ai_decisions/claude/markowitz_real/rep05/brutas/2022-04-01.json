@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9376,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "d8c1b8ec-0027-4d2f-8306-90bc4f6edc6d",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9626,
+ "tokens_saida": 432,
+ "custo_equivalente_usd": 0.0824702,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.99,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2022-04-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:26:01",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"PETR3\",\"UNIP3\",\"LOGN3\",\"CMIG3\",\"CMIG4\",\"KEPL3\",\"EQPA3\",\"SMTO3\",\"BRAP3\",\"TAEE3\",\"TAEE11\",\"VIVT3\",\"INTB3\",\"CGRA4\",\"ORVR3\",\"AGRO3\",\"BBAS3\",\"HYPE3\",\"CPFE3\",\"BEEF3\",\"GRND3\",\"BMEB4\",\"AALR3\",\"ENGI4\",\"ABCB4\"],\"justificativa\":\"Seleção de ações com Sharpe elevado (cerca de 0,7 ou mais), drawdown moderado e, na maioria, retorno positivo em 20 e 60 dias. Combina nomes defensivos de baixa volatilidade e beta (TAEE, VIVT3, CPFE3, CMIG) com ações de retorno alto e beta contido (PETR3, UNIP3, LOGN3, KEPL3, EQPA3). Evitei ativos com volatilidade extrema ou drawdown severo e limitei classes duplicadas do mesmo emissor para favorecer a diversificação na otimização.\"}"
+}

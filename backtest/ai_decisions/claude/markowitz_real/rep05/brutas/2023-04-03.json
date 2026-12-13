@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9783,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "d446ddb0-be13-4b63-ac6f-8242372b5aea",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10030,
+ "tokens_saida": 369,
+ "custo_equivalente_usd": 0.0844829,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.31,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-04-03",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T21:26:46",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"CURY3\",\"PLPL3\",\"BEES3\",\"BEES4\",\"BBSE3\",\"LEVE3\",\"ROMI3\",\"RANI3\",\"TUPY3\",\"DIRR3\",\"CMIG3\",\"LOGN3\",\"POMO4\",\"BBAS3\",\"AALR3\",\"PRIO3\",\"CSMG3\",\"TTEN3\",\"WEGE3\",\"ORVR3\",\"FESA4\",\"CAMB3\"],\"justificativa\":\"Seleção das ações com maiores índices de Sharpe em 249 pregões, priorizando tendência recente (20 e 60 dias) positiva ou estável. Foram incluídos ativos de beta e volatilidade baixos (AALR3, BEES3, BEES4, BBSE3) para reduzir o risco da carteira. A lista combina perfis de beta variados e limita classes duplicadas da mesma empresa, dando ao otimizador espaço para diversificar com o teto de 10%.\"}"
+}

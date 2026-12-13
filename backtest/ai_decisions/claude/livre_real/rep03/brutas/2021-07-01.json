@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8365,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "2e0d2be1-3801-4463-823a-85dfe45c326a",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8671,
+ "tokens_saida": 626,
+ "custo_equivalente_usd": 0.0781655,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.86,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2021-07-01",
+ "modo": "livre",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:19:49",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"UNIP3\",\"peso\":0.08},{\"ativo\":\"CRPG5\",\"peso\":0.07},{\"ativo\":\"TAEE11\",\"peso\":0.09},{\"ativo\":\"FRAS3\",\"peso\":0.08},{\"ativo\":\"MTSA4\",\"peso\":0.06},{\"ativo\":\"VALE3\",\"peso\":0.08},{\"ativo\":\"SLCE3\",\"peso\":0.07},{\"ativo\":\"BRAP4\",\"peso\":0.05},{\"ativo\":\"GOAU3\",\"peso\":0.04},{\"ativo\":\"BRKM3\",\"peso\":0.04},{\"ativo\":\"FESA4\",\"peso\":0.04},{\"ativo\":\"SMTO3\",\"peso\":0.05},{\"ativo\":\"KLBN3\",\"peso\":0.04},{\"ativo\":\"ALUP4\",\"peso\":0.04},{\"ativo\":\"WHRL4\",\"peso\":0.04},{\"ativo\":\"KEPL3\",\"peso\":0.03},{\"ativo\":\"VULC3\",\"peso\":0.03},{\"ativo\":\"BMEB4\",\"peso\":0.03},{\"ativo\":\"TOTS3\",\"peso\":0.02},{\"ativo\":\"PCAR3\",\"peso\":0.02}],\"justificativa\":\"A carteira prioriza ações com Sharpe alto, drawdown contido e beta baixo, com pesos maiores nas de menor volatilidade. Evita papéis de volatilidade extrema e limita a concentração em ativos muito parecidos, diversificando em 20 nomes. Os retornos passados podem não se repetir, por isso nomes defensivos (TAEE11, ALUP4, WHRL4) equilibram a exposição a momentum.\"}"
+}

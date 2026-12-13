@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9621,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "97995aa4-09a3-47ee-b035-d65ad544815a",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9871,
+ "tokens_saida": 384,
+ "custo_equivalente_usd": 0.0834947,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.62,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-10-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 2,
+ "coletado_em": "2026-12-12T21:27:52",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"ITUB3\",\"ITSA4\",\"WEGE3\",\"PSSA3\",\"SBSP3\",\"CSMG3\",\"CLSC4\",\"CXSE3\",\"DIRR3\",\"POMO3\",\"BMEB4\",\"VIVT3\",\"TIMS3\",\"SAPR11\",\"CMIG4\",\"EALT4\",\"BMGB4\",\"SBFG3\",\"CMIN3\",\"BBSE3\",\"BBAS3\",\"FRAS3\",\"ORVR3\",\"VLID3\",\"TPIS3\"],\"justificativa\":\"Seleção de ações com Sharpe elevado, drawdown contido e tendência recente majoritariamente positiva em 60 dias. Combina nomes defensivos de beta baixo (bancos, seguros, saneamento, energia, telecom) com alguns de maior retorno e momentum, para diversificar e dar margem à otimização. Foram evitados ativos com retorno dominado por saltos extremos e volatilidade muito alta, como AMBP3 e BIOM3.\"}"
+}

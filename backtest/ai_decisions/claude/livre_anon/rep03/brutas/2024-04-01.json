@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9041,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "230e5394-faec-459d-bc80-303df91f69b3",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9346,
+ "tokens_saida": 527,
+ "custo_equivalente_usd": 0.0816531,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.47,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-04-01",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T17:02:44",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A158\",\"peso\":0.09},{\"ativo\":\"A094\",\"peso\":0.07},{\"ativo\":\"A154\",\"peso\":0.07},{\"ativo\":\"A172\",\"peso\":0.08},{\"ativo\":\"A046\",\"peso\":0.07},{\"ativo\":\"A105\",\"peso\":0.07},{\"ativo\":\"A096\",\"peso\":0.06},{\"ativo\":\"A200\",\"peso\":0.06},{\"ativo\":\"A069\",\"peso\":0.05},{\"ativo\":\"A115\",\"peso\":0.06},{\"ativo\":\"A135\",\"peso\":0.05},{\"ativo\":\"A168\",\"peso\":0.04},{\"ativo\":\"A194\",\"peso\":0.04},{\"ativo\":\"A006\",\"peso\":0.04},{\"ativo\":\"A133\",\"peso\":0.04},{\"ativo\":\"A210\",\"peso\":0.03},{\"ativo\":\"A134\",\"peso\":0.03},{\"ativo\":\"A007\",\"peso\":0.03},{\"ativo\":\"A132\",\"peso\":0.02}],\"justificativa\":\"Seleção de ações com Sharpe elevado, drawdown contido e, na maioria, retorno positivo em 60 dias. Pesos maiores vão para ativos de menor volatilidade e melhor Sharpe, com beta médio abaixo de 1. A diversificação em 19 nomes reduz o risco específico, mas o desempenho passado não garante resultados futuros.\"}"
+}

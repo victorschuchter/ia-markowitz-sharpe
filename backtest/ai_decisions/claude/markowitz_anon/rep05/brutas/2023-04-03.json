@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9169,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "41329579-0a23-4c5e-89ea-54f4a5c01fa3",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9419,
+ "tokens_saida": 304,
+ "custo_equivalente_usd": 0.0782335,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 3.91,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2023-04-03",
+ "modo": "markowitz",
+ "variante": "anon",
+ "repeticao": 5,
+ "coletado_em": "2026-12-12T17:06:48",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"A006\",\"A031\",\"A070\",\"A155\",\"A091\",\"A208\",\"A107\",\"A123\",\"A056\",\"A138\",\"A133\",\"A090\",\"A128\",\"A017\",\"A190\",\"A176\",\"A082\",\"A203\",\"A109\",\"A008\"],\"justificativa\":\"Priorizei ações com maior Sharpe em 249 pregões, favorecendo drawdown contido e momentum de 20 e 60 dias em geral positivo. Combinei nomes defensivos de beta baixo (A006, A070, A090, A031, A208) com líderes de maior retorno (A155, A091, A107, A017) para diversificar o risco. São 20 ações, o que dá margem ao otimizador com teto de 10% por ativo; retornos passados não garantem resultados futuros.\"}"
+}

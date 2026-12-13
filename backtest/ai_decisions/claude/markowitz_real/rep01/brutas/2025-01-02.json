@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9769,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "d0feef04-1997-4e0f-ab62-093b510aadc2",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10019,
+ "tokens_saida": 381,
+ "custo_equivalente_usd": 0.08463349999999999,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.59,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-01-02",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T21:28:01",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"WEGE3\",\"CMIG4\",\"CMIG3\",\"CLSC4\",\"KLBN3\",\"KLBN11\",\"PSSA3\",\"FRAS3\",\"BMEB4\",\"TECN3\",\"EALT4\",\"SBSP3\",\"BBSE3\",\"PETR3\",\"SUZB3\",\"TTEN3\",\"VLID3\",\"PFRM3\",\"TGMA3\",\"CXSE3\",\"DIRR3\",\"AMBP3\"],\"justificativa\":\"Priorizei ações com Sharpe positivo em 250 pregões, drawdown moderado e beta baixo ou médio, favorecendo as com retorno recente estável ou positivo. Incluí nomes de perfis de risco distintos (betas e volatilidades variados) para dar diversificação ao otimizador com teto de 10%. Evitei ativos com Sharpe negativo ou forte deterioração recente; AMBP3 é a exceção de maior risco, incluída pelo Sharpe mais alto da tabela.\"}"
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9267,
+   "tokens_saida": 20
+  }
+ },
+ "id_resposta": "175833fe-dec7-4c10-b91c-5f4e110029f9",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9574,
+ "tokens_saida": 548,
+ "custo_equivalente_usd": 0.0839177,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.39,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-07-01",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T17:02:59",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A033\",\"peso\":0.09},{\"ativo\":\"A212\",\"peso\":0.08},{\"ativo\":\"A201\",\"peso\":0.08},{\"ativo\":\"A073\",\"peso\":0.07},{\"ativo\":\"A166\",\"peso\":0.07},{\"ativo\":\"A216\",\"peso\":0.07},{\"ativo\":\"A140\",\"peso\":0.06},{\"ativo\":\"A072\",\"peso\":0.05},{\"ativo\":\"A148\",\"peso\":0.06},{\"ativo\":\"A162\",\"peso\":0.05},{\"ativo\":\"A030\",\"peso\":0.06},{\"ativo\":\"A132\",\"peso\":0.04},{\"ativo\":\"A023\",\"peso\":0.04},{\"ativo\":\"A054\",\"peso\":0.03},{\"ativo\":\"A188\",\"peso\":0.04},{\"ativo\":\"A097\",\"peso\":0.03},{\"ativo\":\"A168\",\"peso\":0.02},{\"ativo\":\"A022\",\"peso\":0.03},{\"ativo\":\"A007\",\"peso\":0.03}],\"justificativa\":\"Seleção de ações com Sharpe elevado, volatilidade e drawdown moderados e, em geral, tendência recente estável ou positiva. Os pesos favorecem ativos de menor volatilidade e limitam os mais voláteis, como A072 e A054. A diversificação em 19 nomes, muitos de beta baixo, busca reduzir o risco de mercado e o específico, embora retornos passados não garantam resultados futuros.\"}"
+}

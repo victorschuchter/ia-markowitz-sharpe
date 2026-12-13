@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9769,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "076f6d8c-75d8-4763-96bc-7da8a770a0cd",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10017,
+ "tokens_saida": 406,
+ "custo_equivalente_usd": 0.0851185,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.27,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-01-02",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T21:28:05",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"WEGE3\",\"CMIG4\",\"CMIG3\",\"CLSC4\",\"KLBN3\",\"KLBN11\",\"PSSA3\",\"FRAS3\",\"BMEB4\",\"TECN3\",\"SBSP3\",\"BBSE3\",\"PETR3\",\"SUZB3\",\"TTEN3\",\"VLID3\",\"PFRM3\",\"EALT4\",\"CXSE3\",\"TGMA3\",\"DIRR3\",\"PRNR3\"],\"justificativa\":\"Selecionei ações com Sharpe positivo e, em geral, volatilidade e drawdown moderados, priorizando momentum recente estável ou positivo. Combinei nomes de beta baixo (WEGE3, CLSC4, PETR3, SUZB3, BBSE3) com outros de maior retorno (BMEB4, TECN3, TTEN3) para favorecer a diversificação na otimização. Evitei casos extremos como AMBP3 e BIOM3, cujo retorno passado vem com volatilidade e drawdown muito altos e tende a distorcer o Markowitz.\"}"
+}

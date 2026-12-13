@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9870,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "0330b2e8-8ad2-4ebb-8b36-77238fbf44a5",
+ "motivo_parada": "completed",
+ "tokens_entrada": 10119,
+ "tokens_saida": 374,
+ "custo_equivalente_usd": 0.08530360000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.47,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2024-07-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:27:42",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"BMEB4\",\"FRAS3\",\"CXSE3\",\"CEBR3\",\"PETR4\",\"BIOM3\",\"BAZA3\",\"CLSC4\",\"SAPR4\",\"SBSP3\",\"CURY3\",\"DIRR3\",\"EALT4\",\"DMVF3\",\"ITUB3\",\"SUZB3\",\"POMO4\",\"OPCT3\",\"CBAV3\",\"EQPA3\",\"TECN3\",\"WEGE3\",\"BMGB4\",\"BBSE3\"],\"justificativa\":\"Priorizei ações com Sharpe elevado em 247 pregões e, em geral, drawdown moderado e tendência recente estável ou positiva. Combinei nomes de beta baixo (PETR4, CLSC4, BAZA3, EALT4, EQPA3, BBSE3) com outros de maior retorno para favorecer a diversificação na otimização. Evitei ativos com Sharpe negativo e limitei a redundância entre classes da mesma empresa.\"}"
+}

@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9145,
+   "tokens_saida": 22
+  }
+ },
+ "id_resposta": "c65fd959-e22f-4d8d-adad-0a06b1782ac5",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9395,
+ "tokens_saida": 387,
+ "custo_equivalente_usd": 0.0796991,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.66,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2026-10-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 3,
+ "coletado_em": "2026-12-12T21:29:24",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"CBAV3\",\"CLSC4\",\"UGPA3\",\"TPIS3\",\"PETR4\",\"JHSF3\",\"ITUB3\",\"BMGB4\",\"CSMG3\",\"ENEV3\",\"FLRY3\",\"GOAU4\",\"ITSA3\",\"TECN3\",\"MILS3\",\"PRIO3\",\"BRSR3\",\"CXSE3\",\"TASA4\",\"BEES4\",\"DESK3\",\"WEGE3\",\"BBSE3\",\"LEVE3\",\"CPLE3\"],\"justificativa\":\"Seleção baseada em Sharpe elevado, com preferência por drawdown contido e momentum recente positivo ou estável. Foram incluídos ativos de beta baixo (CBAV3, CLSC4, PETR4, PRIO3, BEES4) para reduzir a correlação e favorecer a otimização de Markowitz. Evitou-se, em geral, duplicar classes da mesma empresa, e a lista de 25 nomes busca limitar o risco de concentração e de reversão.\"}"
+}

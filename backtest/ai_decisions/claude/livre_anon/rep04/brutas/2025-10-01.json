@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 8525,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "9623763f-d3ed-434f-9dd7-7fc337442baa",
+ "motivo_parada": "completed",
+ "tokens_entrada": 8831,
+ "tokens_saida": 536,
+ "custo_equivalente_usd": 0.07766150000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 5.77,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-10-01",
+ "modo": "livre",
+ "variante": "anon",
+ "repeticao": 4,
+ "coletado_em": "2026-12-12T17:04:09",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"pesos\":[{\"ativo\":\"A096\",\"peso\":0.08},{\"ativo\":\"A105\",\"peso\":0.08},{\"ativo\":\"A199\",\"peso\":0.05},{\"ativo\":\"A071\",\"peso\":0.05},{\"ativo\":\"A113\",\"peso\":0.06},{\"ativo\":\"A010\",\"peso\":0.05},{\"ativo\":\"A031\",\"peso\":0.07},{\"ativo\":\"A165\",\"peso\":0.06},{\"ativo\":\"A129\",\"peso\":0.04},{\"ativo\":\"A197\",\"peso\":0.07},{\"ativo\":\"A090\",\"peso\":0.04},{\"ativo\":\"A072\",\"peso\":0.05},{\"ativo\":\"A023\",\"peso\":0.04},{\"ativo\":\"A176\",\"peso\":0.05},{\"ativo\":\"A016\",\"peso\":0.05},{\"ativo\":\"A166\",\"peso\":0.04},{\"ativo\":\"A106\",\"peso\":0.04},{\"ativo\":\"A146\",\"peso\":0.02},{\"ativo\":\"A070\",\"peso\":0.02},{\"ativo\":\"A148\",\"peso\":0.04}],\"justificativa\":\"Seleção de 20 ações com Sharpe elevado e, na maioria, momentum positivo em 60 dias e drawdown contido. Os pesos favorecem ativos de menor volatilidade e beta baixo, reduzindo as posições mais voláteis. A diversificação limita o risco específico, mas retornos passados não garantem resultados futuros.\"}"
+}

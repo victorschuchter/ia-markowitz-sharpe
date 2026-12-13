@@ -1,0 +1,29 @@
+{
+ "modelo_devolvido": "claude-opus-5-5",
+ "modelos_auxiliares": {
+  "claude-haiku-5-5": {
+   "tokens_entrada": 9083,
+   "tokens_saida": 24
+  }
+ },
+ "id_resposta": "418f094d-6956-4155-94ea-16991dceb8a9",
+ "motivo_parada": "completed",
+ "tokens_entrada": 9332,
+ "tokens_saida": 406,
+ "custo_equivalente_usd": 0.07956990000000001,
+ "executavel": "C:\\Users\\victor schuchter/.vscode/extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+ "latencia_s": 4.56,
+ "ia": "claude",
+ "modelo_pedido": "claude-opus-5-5",
+ "data_carteira": "2025-10-01",
+ "modo": "markowitz",
+ "variante": "real",
+ "repeticao": 1,
+ "coletado_em": "2026-12-12T21:28:33",
+ "config": {
+  "effort": "medium",
+  "temperatura": "padrão do modelo (não ajustável ou não usada)",
+  "prompt_sistema": "Você é um assistente. Responda somente com o JSON pedido, seguindo as regras do usuário."
+ },
+ "texto": "{\"selecao\":[\"LAVV3\",\"PINE4\",\"BMOB3\",\"CEBR6\",\"COGN3\",\"MDNE3\",\"UNIP6\",\"DIRR3\",\"MELK3\",\"CSMG3\",\"TFCO4\",\"SBSP3\",\"CLSC4\",\"PSSA3\",\"BPAC11\",\"ITUB3\",\"RDOR3\",\"CPLE3\",\"SAPR3\",\"TIMS3\",\"BMEB4\",\"JHSF3\",\"HBOR3\",\"ALLD3\",\"TEND3\"],\"justificativa\":\"Seleção de ações com Sharpe elevado em 12 meses, em geral confirmado por momentum positivo em 20 e 60 dias e drawdown moderado. Combina nomes de maior retorno com ativos de baixo beta e baixa volatilidade (CEBR6, CLSC4, PINE4, SAPR3, CSMG3) para favorecer a diversificação na otimização. Foi evitada a duplicação de classes da mesma empresa e foram excluídos ativos com Sharpe negativo ou volatilidade extrema.\"}"
+}
