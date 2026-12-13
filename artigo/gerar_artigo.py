@@ -980,7 +980,7 @@ def escrever(D: Dados, A: Artigo):
         A.referencia(r)
     A.par("¹ Graduando em Ciências Econômicas, Faculdade de Economia, Universidade Federal de Juiz de Fora (UFJF).",
           recuo=False, tam=10, espaco=1.0, antes=12)
-    A.par("² Orientador do TCC e professor da disciplina Introdução à Modelagem Econômica e Ciência de Dados, UFJF.",
+    A.par("² Professor da disciplina Introdução à Modelagem Econômica e Ciência de Dados, UFJF.",
           recuo=False, tam=10, espaco=1.0)
 
     # ------------------------------------------------ APÊNDICES

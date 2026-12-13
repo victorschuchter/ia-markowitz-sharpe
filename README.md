@@ -1,7 +1,7 @@
 # A inteligência artificial monta carteiras de ações melhores?
 
 Carteiras de Markowitz construídas por modelos de linguagem e avaliadas pelo índice de Sharpe no Brasil (2021-2026).
-TCC de Ciências Econômicas (UFJF) — Victor Schuchter Almeida; orientador: Prof. Paulo C. Coimbra.
+Ciências Econômicas (UFJF) — Victor Schuchter Almeida; orientador: Prof. Paulo C. Coimbra.
 
 Backtest fora da amostra com R$ 1 milhão aplicado em 04/01/2021, rebalanceamento trimestral, janela de 12 meses,
 peso máximo de 10% e custo de 0,3%. Compara quatro carteiras: **IA livre** (a IA escolhe ações e pesos),
